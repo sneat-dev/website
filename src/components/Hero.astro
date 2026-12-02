@@ -1,57 +1,89 @@
 ---
-import { SITE } from '../config';
+import TaskMap from './TaskMap.astro';
+import HomeCode from './HomeCode.astro';
+import WorkbenchPreview from './WorkbenchPreview.astro';
+import CockpitPreview from './CockpitPreview.astro';
 ---
-
-<section class="hero on-dark" aria-labelledby="home-title">
-  <div class="container">
-    <p class="eyebrow">Sneat developer tools</p>
-    <h1 id="home-title">{SITE.headline}</h1>
-    <p class="intro">Run work across Git repositories, then follow it from a task to the agent and machine behind it.</p>
-    <div class="products">
-      <article class="workbench">
-        <span class="product-mark" aria-hidden="true">&gt;_</span>
-        <div>
-          <h2>Sneat Workbench</h2>
-          <p>Automate the repeatable parts of development. Use the <code>wb</code> CLI on its own to manage worktrees, coordinate changes and run checks.</p>
-        </div>
-        <div class="actions">
-          <a class="explore" href="/workbench/">Explore Workbench</a>
-          <a href="/workbench/#install">Install Workbench</a>
-          <a href="/workbench/docs/">Read documentation</a>
+<div class="hero">
+  <section id="the-shift" class="masthead" aria-labelledby="home-title">
+    <div class="container intro">
+      <div>
+        <p class="eyebrow">Sneat developer tools</p>
+        <h1 id="home-title">Everything<br /><em>in its place.</em></h1>
+        <p class="lede">Coordinate worktrees with <strong>Workbench</strong>, track agents in <strong>Cockpit</strong>, or build on the open-source Go libraries behind DataTug.</p>
+        <nav class="routes" aria-label="On this page"><a href="#products">Tools to run <span aria-hidden="true">↓</span></a><a href="#open-source">Open-source code <span aria-hidden="true">↓</span></a></nav>
+      </div>
+      <TaskMap />
+    </div>
+  </section>
+  <section id="products" class="tools" aria-labelledby="tools-title"><div class="container">
+    <div class="tools-head"><h2 id="tools-title">Tools for your development workflow.</h2><a href="/tools/">All developer tools <span aria-hidden="true">→</span></a></div>
+    <div id="problems" class="products">
+      <article class="card-shell workbench">
+        <h3>One change spans two repositories. Where are its worktrees?</h3>
+        <div class="visual warm"><WorkbenchPreview /></div>
+        <div class="product-details">
+          <h4><span class="brand-mark terminal-mark" aria-hidden="true">&gt;_</span>Sneat Workbench</h4>
+          <p>Prepare isolated worktrees for one task with a single <code>wb</code> command. Run checks and coordinate changes from your terminal.</p>
+          <div class="actions"><a class="explore" href="/workbench/">Explore Workbench <span aria-hidden="true">→</span></a><a href="/workbench/#install">Install Workbench</a><a href="/workbench/docs/">Read documentation</a></div>
         </div>
       </article>
-      <article class="cockpit">
-        <span class="product-mark dial" aria-hidden="true"><i></i></span>
-        <div>
-          <h2>Sneat Cockpit</h2>
-          <p>Approve a machine connection in your browser. Open local Cockpit with Workbench to inspect agents, repositories and work that needs your attention.</p>
-        </div>
-        <div class="actions">
-          <a class="explore" href="/cockpit/">Explore Cockpit</a>
-          <a href="https://cockpit.sneat.dev/">Open Cockpit</a>
+      <article class="card-shell cockpit">
+        <h3>An agent is blocked. Which task and machine need attention?</h3>
+        <div class="visual cool"><CockpitPreview /></div>
+        <div class="product-details">
+          <h4><img class="brand-mark" src="/cockpit-media/icon.svg" width="27" height="27" alt="" />Sneat Cockpit</h4>
+          <p>Trace a blocked agent to its task in local Cockpit. See which work is ready to land. Use the hosted app to approve machine connections.</p>
+          <div class="actions"><a class="explore" href="/cockpit/">Explore Cockpit <span aria-hidden="true">→</span></a><a href="https://cockpit.sneat.dev/">Open Cockpit</a></div>
         </div>
       </article>
     </div>
-    <a class="catalogue" href="/products/">Browse the full developer toolkit</a>
-  </div>
-</section>
+    <p class="more"><a href="/problems/">Explore more development problems <span aria-hidden="true">→</span></a></p>
+  </div></section>
+  <HomeCode />
+</div>
 <style>
-  .hero { background: radial-gradient(ellipse at 9% 0%, #27234b, transparent 62%), #101322; color: #e7e9f2; padding: clamp(2.4rem, 5vw, 4.5rem) 0 clamp(2.4rem, 5vw, 4.5rem); }
-  .hero .eyebrow { color: #b6b3f4; }
-  h1 { font-size: clamp(3rem, 7.3vw, 6.4rem); line-height: 1.02; letter-spacing: -.062em; margin: .55rem 0 1.25rem; color: white; }
-  .intro { font-size: clamp(1.05rem,2.1vw,1.4rem); max-width: 46ch; color:#d5d7e5; }
-  .products { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; margin-top: clamp(1.6rem,4vw,3rem); }
-  article { --tint:#ffb493; display:grid; grid-template-rows:auto 1fr auto; align-items:start; gap:1.05rem; padding:clamp(1.25rem,2.8vw,2.2rem); background:linear-gradient(130deg,#302934,#1b1d2b 82%); border:1px solid #554650; border-radius:14px; }
-  article.cockpit { --tint:#8be2d6; border-color:#354f53; background:linear-gradient(130deg,#1d353b,#181f2c 82%); }
-  .product-mark { display:grid; place-items:center; width:2.55rem; height:2.55rem; border:1.5px solid var(--tint); color:var(--tint); border-radius:9px; font: bold 1.15rem var(--font-mono); }
-  .dial i { width:1.35rem; height:1.35rem; border:1.5px solid currentColor; border-radius:50%; position:relative; }
-  .dial i::after { position:absolute; content:''; width:45%; border-top:2px solid currentColor; top:50%; left:50%; transform-origin:left; transform:rotate(-45deg); }
-  h2 { color:white; font-size:clamp(1.6rem,3vw,2.35rem); letter-spacing:-.045em; margin:0 0 .45rem; }
-  article p { color:#d2d6e0; line-height:1.6; margin:0; max-width:51ch; }
-  .actions { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center; }
-  .actions a,.catalogue { color:#e4e6f3; font-weight:600; font-size:.92rem; padding:.7rem 0; text-decoration:underline; text-underline-offset:.2em; }
-  .actions .explore { border-radius:6px; background:var(--tint); color:#131724; padding:.65rem .95rem; text-decoration:none; }
-  .catalogue { display:inline-block; margin-top:1rem; color:#c5c6e4; }
-  .hero a:focus-visible { outline:3px solid white; outline-offset:3px; }
-  @media(max-width:740px) { .products { grid-template-columns:1fr; } }
+  .hero { color: #e7e9f2; }
+  .hero :global([id]) { scroll-margin-block-start: 5rem; }
+  .masthead { overflow: hidden; background: radial-gradient(ellipse at 87% 68%, #223d42, transparent 46%), radial-gradient(ellipse at 15% 0%, #302941, transparent 65%), #121524; }
+  .intro { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); align-items: center; gap: clamp(1.4rem,5vw,5rem); padding-block: clamp(2rem,4.7vw,4.25rem); }
+  .intro::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * (100vw - 100%) / 2); pointer-events: none; background-image: linear-gradient(90deg, #ade1da16 1px, transparent 1px), linear-gradient(#ade1da16 1px, transparent 1px); background-size: 2.45rem 2.45rem; mask-image: linear-gradient(100deg, transparent 30%, #000 65%); }
+  .intro .eyebrow { color: #d3c4fa; margin: 0 0 .75rem; }
+  h1 { margin: 0; color: #fff; font-size: clamp(3.55rem,7.3vw,6.45rem); line-height: .96; letter-spacing: -.065em; text-wrap: initial; }
+  h1 em { font-style: normal; color: #a2edda; }
+  .lede { max-width: 49ch; margin: 1.1rem 0 0; font-size: clamp(1.03rem,1.45vw,1.2rem); line-height: 1.5; color: #d2d7e5; }
+  .lede strong { color: #f1f3fa; font-weight: 600; }
+  .routes { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1.12rem; }
+  .routes a { padding: .34rem .68rem; border-radius: .36rem; border: 1px solid #666279; color: #eee8ff; background: #262636; font-size: .88rem; font-weight: 600; }
+  .routes a:last-child { background: #1c3333; border-color: #547a71; color: #dff9ef; }
+  .routes span,.tools-head span { margin-left: .25rem; }
+  .tools { margin: 0; padding-block: clamp(1.6rem,3.2vw,2.7rem) clamp(1.8rem,4vw,3.4rem); border-top: 1px solid #4a4659; background: #121521; }
+  .tools-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: 1rem; }
+  .tools-head h2 { margin: 0; color: #edf0f7; font-size: clamp(1.3rem,2.4vw,2rem); }
+  .tools-head a { color: #c6c6e7; font-weight: 550; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+  .products { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.9rem,1.8vw,1.5rem); align-items: stretch; }
+  .card-shell { --tint:#ffbd9d; --edge:#70564e; display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; min-width: 0; overflow: hidden; border: 1px solid var(--edge); border-radius: 1rem; background: #20212b; }
+  .card-shell.cockpit { --tint:#a0e9d8; --edge:#415d61; background: #1c252d; }
+  .card-shell h3 { margin: 0; padding: clamp(1.1rem,2.4vw,1.75rem); color: #fff; font-size: clamp(1.5rem,2.35vw,2.05rem); line-height: 1.12; letter-spacing: -.035em; text-wrap: pretty; }
+  .visual { display: grid; align-items: center; padding: clamp(.8rem,2.1vw,1.65rem); border-block: 1px solid var(--edge); }
+  .warm { background: radial-gradient(ellipse at top left, #c69a7f, transparent 70%), linear-gradient(125deg,#a17a6a,#8a665d); }
+  .cool { background: radial-gradient(ellipse at top right, #96b6cb, transparent 68%), linear-gradient(115deg,#4c8483,#70999f); }
+  .product-details { display: flex; flex-direction: column; padding: clamp(1.1rem,2.4vw,1.75rem); }
+  h4 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .65rem; color: #fff; font-size: clamp(1.4rem,2.25vw,1.85rem); letter-spacing: -.04em; }
+  .brand-mark { width: 1.7rem; height: 1.7rem; flex-shrink: 0; border-radius: .42rem; }
+  .terminal-mark { display: grid; place-items: center; border: 1px solid var(--tint); color: var(--tint); font: 600 .9rem/1 var(--font-mono); }
+  .product-details p { flex: 1; margin: 0 0 1.15rem; color: #d7dbe5; font-size: 1rem; line-height: 1.55; }
+  .product-details code { background: #37303a; color: #ffccb4; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .95rem; }
+  .actions a,.more a { color: #e6e9f2; text-decoration: underline; text-underline-offset: .22em; padding-block: .4rem; font-size: .875rem; font-weight: 600; }
+  .actions .explore { display: inline-flex; align-items: center; gap: .45rem; color: #181c25; background: var(--tint); border-radius: .42rem; text-decoration: none; padding: .55rem .85rem; }
+  .actions .explore:hover { background: #fff; }
+  .more { margin-top: 1.05rem; gap: .15rem 1.35rem; }
+  .more a { color: #c9c9e6; }
+  .hero a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+  @media(max-width: 740px) {
+    .intro,.products { grid-template-columns: 1fr; }
+    .intro::before { mask-image: linear-gradient(155deg, transparent 30%, #000 75%); }
+    .card-shell { grid-template-rows: auto auto auto; }
+  }
 </style>

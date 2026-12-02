@@ -1,0 +1,34 @@
+<figure class="control-room" aria-label="Local Cockpit Home example showing tasks that need attention and a pull request ready to land.">
+  <figcaption class="titlebar"><img src="/cockpit-media/icon.svg" width="17" height="17" alt="" /><strong>Local Cockpit</strong><span>Example data</span></figcaption>
+  <div class="console">
+    <div class="group-title">Needs you <span>6</span></div>
+    <div class="row"><i class="indicator risk" aria-hidden="true"></i><div><strong>refactor-cache</strong><small>3 unpushed commits · owner gone</small></div><b class="state risk">At risk</b></div>
+    <div class="row"><i class="indicator blocked" aria-hidden="true"></i><div><strong>migrate-auth</strong><small>Agent blocked · vm (SSH)</small></div><b class="state blocked">Blocked</b></div>
+    <div class="group-title ready-heading">Ready to land <span>2</span></div>
+    <div class="row"><i class="indicator ready" aria-hidden="true"></i><div><strong>improve-docs</strong><small>2 repositories · 10/10 checks</small></div><b class="state ready">Ready</b></div>
+  </div>
+</figure>
+<style>
+  .control-room { margin: 0; border: 1px solid #546272; border-radius: .7rem; background: #10131b; color: #e7eaf1; box-shadow: 0 .75rem 1.8rem #12364145; min-width: 0; overflow: hidden; }
+  .titlebar { display: flex; align-items: center; gap: .4rem; padding: .5rem .85rem; background: #1c202b; border-bottom: 1px solid #343946; font-size: .76rem; line-height: 1.6; }
+  .titlebar span { margin-inline-start: auto; color: #b4bccb; font: .7rem/1.6 var(--font-mono); }
+  .titlebar img { width: 1.05rem; height: 1.05rem; }
+  .console { padding: .7rem clamp(.7rem,2vw,1.2rem) .8rem; }
+  .group-title { display: flex; align-items: center; gap: .4rem; margin-bottom: .28rem; font-size: .79rem; font-weight: 650; }
+  .group-title span { padding: 0 .3rem; border: 1px solid #4f5363; border-radius: .4rem; color: #c4cbd7; font: .65rem/1.4 var(--font-mono); }
+  .ready-heading { margin-top: .55rem; }
+  .row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .55rem; padding: .35rem .55rem; border: 1px solid #323844; background: #191d26; }
+  .row + .row { border-top: 0; }
+  .indicator { width: .34rem; height: .34rem; border-radius: 50%; background: currentColor; }
+  .row strong,.row small { display: block; }
+  .row strong { font: 600 .79rem/1.4 var(--font-body); }
+  .row small { margin-top: .08rem; font: .7rem/1.35 var(--font-body); color: #bac3d2; }
+  .state { padding: .08rem .4rem; border: 1px solid currentColor; border-radius: 2rem; white-space: nowrap; font: 500 .65rem/1.35 var(--font-body); }
+  .risk { color: #ffa8a2; }
+  .blocked { color: #f6cf86; }
+  .ready { color: #88dec0; }
+  @media(max-width: 360px) {
+    .row { gap: .38rem; padding-inline: .35rem; }
+    .state { padding-inline: .25rem; }
+  }
+</style>

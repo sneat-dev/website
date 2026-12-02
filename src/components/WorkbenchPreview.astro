@@ -1,0 +1,33 @@
+<figure class="terminal" aria-label="Example terminal listing the repositories and worktree directories for one task. Output paths are shortened.">
+  <figcaption class="titlebar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>Terminal</span><span class="caption-note">Example · paths shortened</span>
+  </figcaption>
+  <div class="session">
+    <div class="command"><span class="prompt" aria-hidden="true">$</span><code><b>wb</b> worktree list refactor-cache &#92;<br /><span class="continuation">--format json | jq -r &#92;</span><br /><span class="continuation">'.results[] | .repository, .worktree_dir'</span></code></div>
+    <div class="result"><p><b>sneat-dev/wb</b></p><p class="path">…/refactor-cache/github.com/sneat-dev/wb</p></div>
+    <div class="result"><p><b>sneat-co/sneat-go</b></p><p class="path">…/refactor-cache/github.com/sneat-co/sneat-go</p></div>
+  </div>
+</figure>
+<style>
+  .terminal { margin: 0; background: #191b22; color: #f0ede8; border: 1px solid #75615a; border-radius: .7rem; overflow: hidden; box-shadow: 0 .75rem 1.8rem #48251945; font-family: var(--font-mono); min-width: 0; }
+  .titlebar { display: flex; align-items: center; gap: .55rem; padding: .5rem .85rem; background: #292a32; border-bottom: 1px solid #40404b; color: #dedce6; font-size: .73rem; }
+  .caption-note { margin-inline-start: auto; color: #b6b6c4; }
+  .dots { display: flex; gap: .25rem; }
+  .dots i { width: .43rem; height: .43rem; border-radius: 50%; background: #bc8e7c; }
+  .dots i:nth-child(2) { background: #c9ab7f; }
+  .dots i:nth-child(3) { background: #92ae9c; }
+  .session { display: grid; align-content: center; min-height: 12.6rem; padding: .9rem clamp(.8rem,2vw,1.3rem); gap: .55rem; font-size: clamp(.74rem,1.4vw,.85rem); line-height: 1.42; }
+  .command { display: flex; align-items: baseline; gap: .55em; }
+  .command code { font: inherit; color: #f8f2ea; background: none; padding: 0; overflow-wrap: anywhere; }
+  .command b,.prompt { color: #ffc09d; }
+  .continuation { padding-inline-start: .55em; }
+  .result p { margin: 0; overflow-wrap: anywhere; }
+  .result b { font-weight: 500; color: #addec7; }
+  .path { padding-inline-start: .3em; }
+  .path { color: #c6c8d6; }
+  @media(max-width: 420px) {
+    .session { font-size: .73rem; }
+    .path { overflow-wrap: anywhere; }
+  }
+</style>

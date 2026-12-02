@@ -1,0 +1,54 @@
+<figure class="map" aria-label="Example workflow. Workbench tracks refactor-cache worktrees in two repositories. Cockpit flags the task because three commits are unpushed and its owner is gone.">
+  <div class="task">
+    <span class="node-label"><i aria-hidden="true">&gt;_</i> Workbench task</span>
+    <strong>refactor-cache</strong>
+  </div>
+  <div class="connector" aria-hidden="true"></div>
+  <div class="leaves">
+    {['sneat-dev/wb', 'sneat-co/sneat-go'].map(repo => (
+      <div class="leaf"><small>Git worktree</small><strong>{repo}</strong><span class="branch"><i aria-hidden="true"></i>refactor-cache</span></div>
+    ))}
+  </div>
+  <div class="connector return" aria-hidden="true"></div>
+  <div class="notice">
+    <div><span class="notice-label"><img src="/cockpit-media/icon.svg" width="17" height="17" alt="" />Cockpit · Needs you</span><span class="risk">At risk</span></div>
+    <p>3 unpushed commits · owner gone</p>
+  </div>
+</figure>
+<style>
+  .map { display: grid; align-content: center; margin: 0; min-width: 0; padding-block: .35rem; font-family: var(--font-mono); }
+  .task,.notice,.leaf { box-shadow: 0 .45rem 1.65rem #080c184d; }
+  .task,.notice { justify-self: center; width: min(94%, 21rem); padding: .65rem 1rem; border-radius: .55rem; }
+  .task { border: 1px solid #af9179; background: #2f292c; }
+  .node-label,.notice-label { display: flex; align-items: center; gap: .45rem; color: #efc3a2; font-size: .73rem; }
+  .node-label i { display: grid; place-items: center; width: 1.28rem; height: 1.12rem; border: 1px solid #b68b73; border-radius: .24rem; font-size: .64rem; font-style: normal; }
+  .task strong { display: block; color: #fff0e5; font-size: clamp(1.05rem,1.8vw,1.35rem); font-weight: 560; }
+  .connector { position: relative; height: 1.65rem; }
+  .connector::before,.connector::after { content: ''; position: absolute; }
+  .connector::before { top: 0; bottom: 50%; left: 50%; border-left: 1.5px solid #bad5ca; }
+  .connector::after { top: 50%; bottom: 0; left: 24%; right: 24%; border: 1.5px solid #99cec4; border-bottom: 0; border-radius: .45rem .45rem 0 0; }
+  .return { transform: rotate(180deg); }
+  .leaves { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+  .leaf { padding: .62rem .85rem; border: 1px solid #5e8581; border-radius: .45rem; background: #1a3034; }
+  .leaf small,.leaf strong { display: block; }
+  .leaf small { color: #addbce; font-size: .68rem; }
+  .leaf strong { color: #e7fcf6; font-size: clamp(.74rem,1.2vw,.97rem); font-weight: 550; }
+  .branch { display: flex; align-items: center; gap: .32rem; margin-top: .22rem; color: #a9cac1; font-size: .7rem; }
+  .branch i { position: relative; width: .56rem; height: .6rem; border-left: 1px solid currentColor; }
+  .branch i::after { content: ''; position: absolute; inset: .08rem 0 .12rem 0; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; border-bottom-right-radius: .3rem; }
+  .notice { border: 1px solid #8184a6; background: #222738; }
+  .notice div { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+  .notice-label { color: #dadefa; }
+  .notice-label img { width: 1rem; height: 1rem; }
+  .risk { border: 1px solid #a47777; border-radius: 2rem; padding: 0 .35rem; color: #ffc2bd; font-size: .65rem; }
+  .notice p { margin: .28rem 0 0; color: #dde1ec; font-size: .78rem; }
+  @media(max-width: 550px) {
+    .task,.notice { padding: .38rem .63rem; width: 88%; }
+    .task { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .65rem; }
+    .task strong { font-size: .88rem; }
+    .node-label,.notice-label,.notice p { font-size: .69rem; }
+    .connector { height: 1rem; }
+    .leaf { padding: .32rem .48rem; }
+    .branch { margin-top: 0; font-size: .64rem; }
+  }
+</style>
