@@ -24,6 +24,8 @@ export function getChrome(): SiteChrome {
     brand: SITE.brand,
     tld: SITE.tld,
     nav: [
+      { href: '/workbench/', label: 'Workbench' },
+      { href: '/cockpit/', label: 'Cockpit' },
       { href: '/products/', label: 'Products' },
       { href: '/specs/', label: 'Specs' },
       { href: '/open-source/', label: 'Open Source' },
@@ -36,6 +38,8 @@ export function getChrome(): SiteChrome {
         {
           title: 'Platform',
           links: [
+            { href: '/workbench/', label: 'Workbench' },
+            { href: '/cockpit/', label: 'Cockpit' },
             { href: '/products/', label: 'Products' },
             { href: '/specs/', label: 'Specs' },
             { href: '/problems/', label: 'Problems' },

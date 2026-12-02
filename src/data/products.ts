@@ -20,7 +20,7 @@ export interface Layer {
 }
 
 export interface Product {
-  /** Stable product key and short label, e.g. "wb" for the WB CLI. */
+  /** Stable product key and short label, e.g. "wb" for Sneat Workbench. */
   slug: string;
   /** Human-readable top-level route when it differs from the product key. */
   route?: string;
@@ -83,10 +83,10 @@ export const LAYERS: Layer[] = [
   },
   {
     id: 'workbench',
-    name: 'Workbench',
-    question: 'Run it across your whole fleet.',
+    name: 'Development workflows',
+    question: 'Where is the work happening?',
     blurb:
-      'The tools work per-repo; your world spans dozens of them. The workbench keeps every clone in sync and runs operations across your entire fleet of repositories at once.',
+      'Automate repeatable tasks across repositories with Workbench and follow machines, worktrees and agents in Cockpit.',
   },
 ];
 
@@ -265,18 +265,30 @@ export const PRODUCTS: Product[] = [
   // ── Workbench ────────────────────────────────────────────────────────────
   {
     slug: 'wb',
-    route: 'wb',
-    name: 'WB',
+    route: 'workbench',
+    name: 'Sneat Workbench',
     layer: 'workbench',
     status: 'beta',
     tagline: 'Fleet-wide ops for all your repos.',
     blurb:
-      'WB — the Workbench CLI for fleet-wide operations across your GitHub repositories: sync clones, land repeatable changes, coordinate source and dependency migrations, verify quality, audit CI, inspect local status, and keep Git hooks consistent.',
+      'Use the wb CLI to sync clones, coordinate changes across Git worktrees and run checks across repositories.',
     kills: ['chaos', 'complexity'],
-    home: 'https://sneat.dev/wb',
-    docs: 'https://sneat.dev/wb#commands',
+    home: 'https://sneat.dev/workbench/',
+    docs: 'https://sneat.dev/workbench/docs/',
     repo: 'https://github.com/sneat-dev/wb',
     kind: 'Go CLI · fleet operations',
+  },
+  {
+    slug: 'cockpit',
+    name: 'Sneat Cockpit',
+    layer: 'workbench',
+    status: 'beta',
+    tagline: 'Your development command centre.',
+    blurb: 'Connect a development machine to your Sneat account. Use local Cockpit to follow active work from a task to its agent, Git worktree and machine.',
+    kills: ['fragmentation', 'chaos'],
+    home: 'https://sneat.dev/cockpit/',
+    docs: 'https://sneat.dev/cockpit/docs/',
+    kind: 'Web application',
   },
 ];
 
@@ -303,7 +315,7 @@ export const productBySlug = (slug: string): Product | undefined =>
   COMPATIBILITY_PRODUCTS.find((p) => p.slug === slug);
 
 export const productPath = (product: Product): string =>
-  product.slug === 'wb' ? '/wb' : `/${product.route ?? product.slug}/`;
+  `/${product.route ?? product.slug}/`;
 
 export const productsInLayer = (id: LayerId): Product[] =>
   PRODUCTS.filter((p) => p.layer === id);

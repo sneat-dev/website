@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/cockpit.css';
+
+interface Props {
+  title: string;
+  description: string;
+  section?: string;
+  image?: string;
+}
+const { title, description, section, image = '/cockpit-media/home.webp' } = Astro.props;
+const pages = [
+  { href: '/cockpit/', label: 'Overview' },
+  { href: '/cockpit/ai-agents/', label: 'AI agents' },
+  { href: '/cockpit/machines/', label: 'Machines' },
+  { href: '/cockpit/docs/', label: 'Getting started' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const links = [
+  { name: 'Sneat', item: 'https://sneat.dev/' },
+  { name: 'Sneat Cockpit', item: 'https://sneat.dev/cockpit/' },
+  ...(section ? [{ name: section, item: canonical }] : []),
+];
+const schema = section
+  ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: links.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })) }
+  : { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Sneat Cockpit', url: canonical, applicationCategory: 'DeveloperApplication', description, sameAs: 'https://cockpit.sneat.dev/' };
+---
+<BaseLayout title={title} description={description} ogImage={image}>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <div class="ck">
+    <div class="ck-bar"><div class="container ck-bar-content">
+      <a class="ck-product" href="/cockpit/"><img class="ck-symbol" src="/cockpit-media/icon.svg" width="26" height="26" alt="" />Sneat Cockpit</a>
+      <nav class="ck-subnav" aria-label="Cockpit navigation">{pages.map(({href, label}) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}</nav>
+    </div></div>
+    <slot />
+  </div>
+</BaseLayout>

@@ -1,0 +1,9 @@
+---
+interface Props { name: 'home' | 'agents' | 'machines' | 'connect'; alt: string; caption: string; eager?: boolean; }
+const { name, alt, caption, eager = false } = Astro.props;
+const src = `/cockpit-media/${name}.webp`;
+---
+<figure class="ck-screen">
+  <a href={src} aria-label={`View full-size image. ${alt}`}><img {src} {alt} width="1200" height="760" loading={eager ? 'eager' : 'lazy'} decoding="async" /></a>
+  <figcaption>{caption} <span>Example data</span></figcaption>
+</figure>

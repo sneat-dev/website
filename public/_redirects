@@ -1,3 +1,5 @@
-/workbench /wb 308
-/workbench/ /wb 308
-/workbench/* /wb/:splat 308
+# The Workbench Worker handles /wb and /workbench. The apex owns old Desk product links.
+/desk https://sneat.dev/cockpit/ 308
+/desk/ https://sneat.dev/cockpit/ 308
+/desk/docs https://sneat.dev/cockpit/docs/ 308
+/desk/docs/ https://sneat.dev/cockpit/docs/ 308

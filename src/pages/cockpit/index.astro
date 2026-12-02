@@ -1,0 +1,25 @@
+---
+import ProductPage from '../../components/cockpit/ProductPage.astro';
+import Screen from '../../components/cockpit/Screen.astro';
+---
+<ProductPage title="Sneat Cockpit | Your development command centre" description="Follow AI coding agents from machine to Git worktree. See which tasks need attention, compare machine load and prepare your next Workbench command in Sneat Cockpit.">
+  <header class="ck-hero"><div class="container ck-hero-grid">
+    <div class="ck-intro">
+      <h1>Your development <em>command centre.</em></h1>
+      <p>Follow an agent to its worktree and find the task that needs you next in local Cockpit. Use your Sneat account to approve machine connections and choose what to share.</p>
+      <div class="ck-actions"><a class="btn ck-primary" href="https://cockpit.sneat.dev/">Open Cockpit</a><a class="ck-light-link" href="#features">Explore features</a></div>
+    </div>
+    <Screen name="home" alt="Cockpit Home with its Needs you queue and the repositories and machines associated with each task" caption="Local Cockpit · Home" eager />
+  </div></header>
+  <section id="features" class="container ck-section ck-editorial">
+    <div><h2>Which task can you move forward?</h2></div>
+    <div><p class="ck-lead">A failed check on your laptop. An agent still running on a VM. Another branch waiting for review. Each makes sense once you can see which task it belongs to.</p>
+    <p>In local Cockpit, start in <strong>Needs you</strong> to find the reason a task is blocked. Open it to see its worktrees, agents and pull requests together. <strong>Ready to land</strong> brings work with green, mergeable pull requests back into view.</p></div>
+  </section>
+  <section class="ck-band"><div class="container ck-pair">
+    <article><span class="ck-type">Agents &amp; worktrees</span><h2>Pick up the thread of an agent run.</h2><p>Follow a reported run to its machine and branch. Check its state, find the related task and copy a command to inspect a local run’s logs.</p><a class="ck-link" href="/cockpit/ai-agents/">Explore AI agent workflows</a></article>
+    <article><span class="ck-type">Machines &amp; resources</span><h2>See what’s sharing a machine.</h2><p>Read CPU and memory alongside repository, worktree and agent counts. Open a count to see the work on that machine, then compare it with another host.</p><a class="ck-link" href="/cockpit/machines/">Explore machine monitoring</a></article>
+  </div></section>
+  <section class="container ck-section ck-editorial"><div><h2>Take the next step from your terminal.</h2></div><div><p class="ck-lead">The hosted app handles sign-in and machine approval. The local Cockpit connects the work on your machines. Sneat Workbench supplies its data and runs the commands.</p><p>In Cockpit’s <strong>New task</strong> view, choose the repositories and name the task. Add a brief to prepare an agent dispatch. Review the generated command, then run it in your terminal.</p><p>Cockpit is open source and free to self-host under the <a class="ck-link" href="https://github.com/sneat-dev/wb/blob/main/LICENSE">Apache 2.0 licence</a>. The packaged Workbench release includes the local control centre.</p><p><a class="ck-link" href="/workbench/">Explore Sneat Workbench</a></p></div></section>
+  <section class="ck-end"><div class="container ck-end-grid"><div><h2>Start with your own machine.</h2><p><a href="/workbench/#install">Install Workbench</a> and run <code>wb cockpit</code> to explore tasks, agents and worktrees locally, without an account. To connect a machine to your Sneat account, follow the <a href="/cockpit/docs/#connect">connection steps for your Workbench version</a> and approve its code in the hosted app.</p></div><div class="ck-actions"><a class="btn ck-primary" href="https://cockpit.sneat.dev/">Open Cockpit</a><a class="ck-light-link" href="/cockpit/docs/">Read the setup guide</a></div></div></section>
+</ProductPage>

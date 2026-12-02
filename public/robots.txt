@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sneat.dev/sitemap-index.xml
+Sitemap: https://sneat.dev/workbench/sitemap-index.xml

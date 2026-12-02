@@ -16,7 +16,7 @@ import {
 import { problemById } from '../../data/problems';
 
 export function getStaticPaths() {
-  return [...PRODUCTS, ...COMPATIBILITY_PRODUCTS].filter((product) => product.slug !== 'wb').map((product) => ({
+  return [...PRODUCTS, ...COMPATIBILITY_PRODUCTS].filter((product) => !['wb', 'cockpit'].includes(product.slug)).map((product) => ({
     params: { product: product.route ?? product.slug },
     props: { product },
   }));

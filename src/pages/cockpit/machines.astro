@@ -1,0 +1,16 @@
+---
+import ProductPage from '../../components/cockpit/ProductPage.astro';
+import Screen from '../../components/cockpit/Screen.astro';
+---
+<ProductPage section="Machines" title="Monitor local and remote development machines | Sneat Cockpit" description="Compare CPU and memory with the agents and Git worktrees on each machine. Distinguish live remote reads from cached reports and connect another development host." image="/cockpit-media/machines.webp">
+  <header class="ck-hero"><div class="container ck-hero-grid">
+    <div class="ck-intro"><p class="ck-type">Development machines</p><h1>Which machine has <em>room to run?</em></h1><p>In local Cockpit, check CPU and memory beside the agents and worktrees on each host. Follow a count to the actual work before choosing where your next task belongs.</p><div class="ck-actions"><a class="btn ck-primary" href="https://cockpit.sneat.dev/">Open Cockpit</a><a class="ck-light-link" href="/cockpit/docs/#another-machine">Add a remote machine</a></div></div>
+    <Screen name="machines" alt="The Machines view relating machine load and resource samples to agent, repository and worktree counts" caption="Local Cockpit · Machines view" eager />
+  </div></header>
+  <div class="container ck-reading">
+    <section><h2>Read activity alongside load.</h2><div><p>In <strong>Machines</strong>, select a host to inspect its latest CPU, one-minute load, memory and free disk space when reported. The detail view also lists running agents and recent worktrees. Open the agent count to filter the Agents view to that machine.</p><p>The local daemon keeps recent samples in memory. A machine with sample history has charts you can use to distinguish a short spike from sustained pressure. Values describe the whole machine, so an individual agent’s presence is context for investigation.</p></div></section>
+    <section><h2>Know when a remote report was taken.</h2><div><p>Cockpit distinguishes local, live remote and cached data. A configured remote daemon can supply live metadata over HTTP, with a Workbench export over SSH as a fallback. A published snapshot can fill the gap when the remote host is unavailable.</p><p>Read the sample source and age before moving work. If a remote read fails, Cockpit can keep the earlier answer on screen and mark it stale. Cached metrics depend on what the remote machine included in its report.</p></div></section>
+    <section><h2>Prepare a task for the chosen host.</h2><div><p>In a local owner session, open <strong>New task</strong>. Pick the repositories, name the task and look under <strong>Run on</strong>. Configured machines with SSH routes are offered alongside the local host, with a load indicator when a sample is available.</p><p>Selecting a destination prepares commands for that machine. Review and copy the command to create the worktrees or dispatch an agent from your terminal.</p></div></section>
+  </div>
+  <section class="ck-end"><div class="container ck-end-grid"><div><h2>Bring a second machine into view.</h2><p>Set up the Workbench daemon and configure the route your first machine will use to read its metadata.</p></div><a class="btn ck-primary" href="/cockpit/docs/#another-machine">Read the connection guide</a></div></section>
+</ProductPage>

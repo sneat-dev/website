@@ -1,8 +1,7 @@
 # sneat.dev — the Sneat Developer Platform website
 
 The public front door of the **Sneat Developer Platform**: the open-source
-toolkit — specifications, developer tools, data layers, libraries and the WB
-CLI — forged shipping an entire product ecosystem.
+toolkit — specifications, developer tools, data layers, libraries, Sneat Workbench and Sneat Cockpit — forged shipping an entire product ecosystem.
 
 Positioning, IA and the decision record live in backstage:
 - `marketing/sneat-dev-platform-vision.md` (the founder brief / prompt)
@@ -32,7 +31,7 @@ src/
   layouts/BaseLayout.astro   Thin wrapper over @sneat/astro's BaseLayout
   components/          Homepage + shared sections
   pages/               Home, /products, /specs, /open-source, /problems, /cli,
-                       and top-level per-product pages (/workbench, /codegrapher, …)
+                       the dedicated /cockpit/ pages and generated catalogue pages
 ```
 
 ## Develop
@@ -52,3 +51,12 @@ grid, the `/products` catalogue and a `/{slug}/` page are generated from it — 
 new templates needed.
 
 Photography credits and licenses: see `PHOTO_CREDITS.md`.
+
+
+## Product routes
+
+This site builds `/`, the catalogue and `/cockpit/{,ai-agents/,machines/,docs/}`.
+Workbench marketing and its sitemap are served by `sneat-dev/workbench-web` at
+`/workbench/`. The apex robots file advertises both sitemap indexes. The signed-in
+Cockpit app is hosted separately at `cockpit.sneat.dev`; the local app runs through
+`wb cockpit`. The app and marketing pages use ordinary links across origins.
