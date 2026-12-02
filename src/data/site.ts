@@ -5,7 +5,7 @@
  */
 import type { SiteMeta, SiteChrome } from '@sneat/astro/config';
 import { SITE } from '../config';
-import { productBySlug } from './products';
+import { productBySlug, type CatalogSection } from './products';
 
 export function getSite(): SiteMeta {
   return {
@@ -22,11 +22,10 @@ export function getSite(): SiteMeta {
 
 export type Catalog = 'tools' | 'libraries';
 
-export function catalogForPath(pathname: string): Catalog | undefined {
+export function catalogForPath(pathname: string): CatalogSection | undefined {
   const [, segment] = pathname.split('/');
-  if (segment === 'tools' || segment === 'libraries') return segment;
-  const section = productBySlug(segment)?.section;
-  if (section === 'tools' || section === 'libraries') return section;
+  if (segment === 'specs' || segment === 'tools' || segment === 'libraries') return segment;
+  return productBySlug(segment)?.section;
 }
 
 export const toolsNavigation = [
@@ -35,11 +34,12 @@ export const toolsNavigation = [
   { href: '/cockpit/', label: 'Cockpit UI' },
 ] as const;
 
-export function getChrome(pathname: string, catalog: Catalog | undefined): SiteChrome {
+export function getChrome(pathname: string, catalog: CatalogSection | undefined): SiteChrome {
   return {
     brand: SITE.brand,
     tld: SITE.tld,
     nav: [
+      { href: '/specs/', label: 'Specs' },
       { href: '/tools/', label: 'Tools' },
       { href: '/libraries/', label: 'Libraries' },
     ].map(link => ({
@@ -70,6 +70,7 @@ export function getChrome(pathname: string, catalog: Catalog | undefined): SiteC
           title: 'Resources',
           links: [
             { href: '/specs/', label: 'Specifications' },
+            { href: '/working-together/', label: 'Working together' },
             { href: '/problems/', label: 'Development problems' },
             { href: '/open-source/', label: 'Open source' },
             { href: '/about/tech-stack/', label: 'Tech stack' },
