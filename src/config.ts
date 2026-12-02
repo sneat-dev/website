@@ -13,10 +13,7 @@ export const SITE = {
   domain: 'sneat.dev',
   url: 'https://sneat.dev',
 
-  /** Hero — the "forged in the fire" origin line (ADR 0020 §3). */
-  headline: 'The tools we built to ship an entire ecosystem.',
-  headlineSub:
-    'One small team. A wall of products. AI copilots that kept losing the plot. Sneat.dev is the open-source toolkit that came out of it — forged shipping dozens of real apps, now yours.',
+  headline: 'Everything in its place.',
   /** The one-line intellectual spine that follows the hero. */
   shift: 'AI made writing code cheap. It made context the bottleneck.',
 
@@ -25,7 +22,7 @@ export const SITE = {
   ctaShort: 'Try the CLI',
 
   description:
-    'Sneat.dev is an open-source developer toolkit for structured, durable, git-native engineering context — specs, code intelligence, data you own, and the libraries that tie it together. Forged shipping an entire product ecosystem with AI.',
+    'Automate Git workflows with Sneat Workbench and follow machines, worktrees and AI coding agents in Sneat Cockpit. Explore the Sneat developer toolkit.',
 
   githubOrg: 'https://github.com/sneat-dev',
   companyUrl: 'https://sneat.co',
@@ -34,7 +31,7 @@ export const SITE = {
   /**
    * The Sneat CLI (`sneat`) — the ecosystem's command-line front door: auth,
    * chat with your spaces, and a conversational/agent runtime. PUBLIC and
-   * installable today. Distinct from WB, the developer workbench (also live: brew install --cask sneat-dev/tap/wb).
+   * installable today. Distinct from Sneat Workbench (also live: brew install --cask sneat-dev/tap/wb).
    */
   sneatCliRepo: 'https://github.com/sneat-co/sneat-cli',
   sneatCliInstall: 'go install github.com/sneat-co/sneat-cli/cmd/sneat@latest',

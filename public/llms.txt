@@ -3,5 +3,7 @@
 Sneat.dev presents developer tools built across the Sneat ecosystem.
 
 - [Home](https://sneat.dev/)
+- [Sneat Workbench](https://sneat.dev/workbench/) and [CLI documentation](https://sneat.dev/workbench/docs/)
+- [Sneat Cockpit](https://sneat.dev/cockpit/) and [machine connection guide](https://sneat.dev/cockpit/docs/)
 - [Products](https://sneat.dev/products/)
 - [Tech stack](https://sneat.dev/about/tech-stack/): how this site is built

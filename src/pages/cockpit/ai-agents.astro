@@ -1,0 +1,16 @@
+---
+import ProductPage from '../../components/cockpit/ProductPage.astro';
+import Screen from '../../components/cockpit/Screen.astro';
+---
+<ProductPage section="AI agents" title="Follow AI coding agents across Git worktrees | Sneat Cockpit" description="Find the machine, repository and worktree behind a coding agent. Inspect its run state, trace a blocked task and review locally recorded session usage." image="/cockpit-media/agents.webp">
+  <header class="ck-hero"><div class="container ck-hero-grid">
+    <div class="ck-intro"><p class="ck-type">AI coding agents</p><h1>Find the work behind <em>each run.</em></h1><p>When several agents are working in parallel, a runtime name tells you very little. Local Cockpit connects each reported agent to its machine and, where available, its task, branch and pull request.</p><div class="ck-actions"><a class="btn ck-primary" href="https://cockpit.sneat.dev/">Open Cockpit</a><a class="ck-light-link" href="/cockpit/docs/#owner">Open the local workspace</a></div></div>
+    <Screen name="agents" alt="The Cockpit Agents view with runtime, task and state information for the agents reported by development machines" caption="Local Cockpit · Agents view" eager />
+  </div></header>
+  <div class="container ck-reading">
+    <section><h2>Trace a blocked run.</h2><div><p>On <strong>Agents</strong>, filter by runtime or machine and select a row. Its detail view shows the reported activity, elapsed time or exit code, and the task and worktrees the agent is linked to. Open a worktree to inspect the branch and its owner, or follow a pull request to review the change.</p><p>If a task is waiting for input or a check has failed, start from <strong>Needs you</strong> on Home. The reason shown there helps you decide whether to inspect the agent, review the code or follow the failing check.</p></div></section>
+    <section><h2>Act on the right machine.</h2><div><p>A running agent dispatched through Workbench on this machine offers commands for status, logs and stopping the run. Copy the command and run it in your terminal. For a run reported by a remote host, Cockpit identifies that host so you know where to go.</p><p>Registered sessions started outside Workbench can also appear in the list. Cockpit labels these separately so you can distinguish a visible session from a run Workbench can control.</p></div></section>
+    <section><h2>Account for a session’s work.</h2><div><p>Open your local owner session with <code>wb cockpit</code>. Under <strong>Agents → View session usage</strong>, look up a session name, ID or repository. See the outcomes and durations of the Workbench-dispatched runs recorded on this machine over the last 7, 30 or 90 days.</p><p>When the runtime reports them, the table includes token counts and estimated cost. Missing values are shown as unavailable. Older records without a calling session are grouped under Unattributed.</p></div></section>
+  </div>
+  <section class="ck-end"><div class="container ck-end-grid"><div><h2>Check where to run the next task.</h2><p>Compare the load on your machines and see which agents and worktrees are already there.</p></div><a class="btn ck-primary" href="/cockpit/machines/">Explore machines</a></div></section>
+</ProductPage>
