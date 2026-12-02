@@ -10,6 +10,7 @@ import {
   productsInLayer,
   layerById,
   productPath,
+  SECTION_LABEL,
   STATUS_LABEL,
   type Product,
 } from '../../data/products';
@@ -27,8 +28,10 @@ interface Props {
 }
 const { product } = Astro.props;
 const layer = layerById(product.layer);
+const directory = { href: `/${product.section}/`, label: SECTION_LABEL[product.section] };
 const related = productsInLayer(product.layer).filter((p) => p.slug !== product.slug);
 const kills = product.kills.map((id) => problemById(id)).filter((p) => p !== undefined);
+const viewerSource = 'https://github.com/datatug/datatug-cli/blob/3f999b706cc5a165a556fa1a8fdd3ef289a383f5/apps/datatugapp/datatugui/dtviewers/db_context_sqldb.go#L66-L109';
 const isSoon = product.status === 'coming-soon';
 
 const docsHref = product.docs ?? (product.home ?? `${productPath(product)}docs/`);
@@ -38,10 +41,10 @@ const primary = product.docs
     ? { href: product.home, label: `Visit ${product.name}`, ext: true }
     : product.repo
       ? { href: product.repo, label: isSoon ? 'Watch on GitHub' : 'View on GitHub', ext: true }
-      : { href: '/products/', label: 'All tools', ext: false };
+      : { href: `${productPath(product)}docs/`, label: 'Documentation', ext: false };
 
 const meta: { k: string; v: string; href?: string }[] = [
-  { k: 'Layer', v: layer.name, href: '/#stack' },
+  { k: 'Directory', v: directory.label, href: directory.href },
   { k: 'Status', v: STATUS_LABEL[product.status] },
 ];
 if (product.kind) meta.push({ k: 'Kind', v: product.kind });
@@ -53,7 +56,7 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
   title={`${product.name} — ${product.tagline} — Sneat.dev`}
   description={product.blurb}
 >
-  <PageHead eyebrow={`${layer.name} layer · ${STATUS_LABEL[product.status]}`} title={product.name} lead={product.tagline}>
+  <PageHead eyebrow={`${directory.label} · ${STATUS_LABEL[product.status]}`} title={product.name} lead={product.tagline}>
     <div class="p-actions">
       <a class="btn btn-primary" href={primary.href} rel={primary.ext ? 'noopener' : undefined} target={primary.ext ? '_blank' : undefined}>
         {primary.label}{primary.ext ? ' ↗' : ''}
@@ -61,7 +64,7 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
       {product.repo && primary.href !== product.repo && (
         <a class="btn btn-ghost" href={product.repo} rel="noopener" target="_blank">GitHub ↗</a>
       )}
-      <a class="btn btn-ghost" href="/products/">← All tools</a>
+      <a class="btn btn-ghost" href={directory.href}>← {directory.label}</a>
     </div>
   </PageHead>
 
@@ -71,11 +74,26 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
         {isSoon && (
           <div class="soon-banner">
             <StatusPill status="coming-soon" />
-            <span>{product.name} is in the workshop. <a href="/cli/">Follow along →</a></span>
+            <span>{product.name} is in development.</span>
           </div>
         )}
 
         <p class="p-blurb">{product.blurb}</p>
+
+        {product.slug === 'datatug' && (
+          <section class="p-integration">
+            <h2>Reading SQLite schemas with DALgo</h2>
+            <p>When you open a SQLite file, DataTug’s terminal viewer opens it read-only and uses <a href="/dalgo/">DALgo</a>’s SQLite adapter to inspect its tables, views and columns.</p>
+            <a href={viewerSource}>Read the DataTug viewer implementation ↗</a>
+          </section>
+        )}
+        {product.slug === 'dalgo' && (
+          <section class="p-integration">
+            <h2>DALgo in DataTug</h2>
+            <p><a href="/datatug/">DataTug</a> uses DALgo’s database interface in its terminal viewer. For a SQLite file, the viewer reads tables, views and columns through DALgo’s SQLite schema reader.</p>
+            <a href={viewerSource}>See how DataTug uses DALgo ↗</a>
+          </section>
+        )}
 
         {kills.length > 0 && (
           <div class="p-kills">
@@ -94,15 +112,12 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
           <h2>Documentation</h2>
           {product.docs || product.home ? (
             <p>
-              {product.name} keeps its own home and docs at{' '}
-              <a href={docsHref} rel="noopener" target="_blank">{docsHref.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a>.
-              Everything on sneat.dev links back to the canonical source.
+              <a href={docsHref}>Read the {product.name} project documentation ↗</a>.
             </p>
           ) : (
             <p>
-              Full docs are coming. For now, the specification and source live on{' '}
-              <a href={product.repo ?? '/products/'} rel="noopener" target="_blank">GitHub ↗</a>,
-              and <a href={`${productPath(product)}docs/`}>this page</a> will grow into the docs home.
+              <a href={`${productPath(product)}docs/`}>Read about {product.name}</a>.
+              {product.repo && <a href={product.repo}> View the project on GitHub ↗</a>}
             </p>
           )}
         </div>
@@ -148,6 +163,15 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
 </BaseLayout>
 
 <style>
+  .p-integration {
+    margin-block: 2rem;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 3px solid var(--color-accent);
+  }
+  .p-integration a {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
   .p-actions {
     display: flex;
     flex-wrap: wrap;
@@ -221,7 +245,7 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
     font-size: 0.74rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-text-faint);
+    color: var(--color-text-muted);
     margin: 0 0 0.9rem;
   }
   .p-meta dl {
@@ -242,7 +266,7 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
     padding-top: 0;
   }
   .p-meta dt {
-    color: var(--color-text-faint);
+    color: var(--color-text-muted);
   }
   .p-meta dd {
     margin: 0;

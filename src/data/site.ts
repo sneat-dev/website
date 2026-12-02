@@ -5,6 +5,7 @@
  */
 import type { SiteMeta, SiteChrome } from '@sneat/astro/config';
 import { SITE } from '../config';
+import { productBySlug } from './products';
 
 export function getSite(): SiteMeta {
   return {
@@ -19,57 +20,60 @@ export function getSite(): SiteMeta {
   };
 }
 
-export const developerProducts = [
+export type Catalog = 'tools' | 'libraries';
+
+export function catalogForPath(pathname: string): Catalog | undefined {
+  const [, segment] = pathname.split('/');
+  if (segment === 'tools' || segment === 'libraries') return segment;
+  const section = productBySlug(segment)?.section;
+  if (section === 'tools' || section === 'libraries') return section;
+}
+
+export const toolsNavigation = [
   { href: '/workbench/', label: 'Workbench CLI' },
+  { href: '/tools/', label: 'Other tools' },
   { href: '/cockpit/', label: 'Cockpit UI' },
 ] as const;
 
-export function getChrome({ productSwitcher = false } = {}): SiteChrome {
+export function getChrome(pathname: string, catalog: Catalog | undefined): SiteChrome {
   return {
     brand: SITE.brand,
     tld: SITE.tld,
     nav: [
-      ...(productSwitcher ? [] : developerProducts),
-      { href: '/products/', label: 'Products' },
-      { href: '/specs/', label: 'Specs' },
-      { href: '/open-source/', label: 'Open Source' },
-      { href: '/problems/', label: 'Problems' },
-    ],
-    cta: { href: SITE.cliHref, label: SITE.cta, labelShort: SITE.ctaShort },
+      { href: '/tools/', label: 'Tools' },
+      { href: '/libraries/', label: 'Libraries' },
+    ].map(link => ({
+      ...link,
+      ariaCurrent: pathname === link.href ? 'page' : catalog && link.href === `/${catalog}/` ? 'location' : undefined,
+    })),
     footer: {
-      tagline: 'Open-source tools, forged shipping an entire ecosystem.',
+      tagline: 'Developer tools and the open-source code behind them.',
       groups: [
-        {
-          title: 'Platform',
-          links: [
-            { href: '/workbench/', label: 'Workbench' },
-            { href: '/cockpit/', label: 'Cockpit' },
-            { href: '/products/', label: 'Products' },
-            { href: '/specs/', label: 'Specs' },
-            { href: '/problems/', label: 'Problems' },
-            { href: '/open-source/', label: 'Open Source' },
-            { href: '/about/tech-stack/', label: 'Tech stack' },
-            { href: SITE.cliHref, label: 'Try the CLI' },
-          ],
-        },
         {
           title: 'Tools',
           links: [
-            { href: '/specscore/', label: 'SpecScore' },
-            { href: '/codegrapher/', label: 'CodeGrapher' },
-            { href: '/ingitdb/', label: 'inGitDB' },
-            { href: '/meaninggraph/', label: 'MeaningGraph' },
-            { href: '/modelspec/', label: 'ModelSpec format' },
-            { href: '/dalgo/', label: 'DALgo' },
-            { href: '/products/', label: 'All tools →' },
+            { href: '/workbench/', label: 'Workbench CLI' },
+            { href: '/cockpit/', label: 'Cockpit UI' },
+            { href: '/datatug/', label: 'DataTug' },
+            { href: '/tools/', label: 'All tools' },
           ],
         },
         {
-          title: 'Ecosystem',
+          title: 'Libraries',
           links: [
+            { href: '/dalgo/', label: 'DALgo' },
+            { href: '/bots-go-framework/', label: 'bots-go-framework' },
+            { href: '/libraries/', label: 'All libraries' },
+          ],
+        },
+        {
+          title: 'Resources',
+          links: [
+            { href: '/specs/', label: 'Specifications' },
+            { href: '/problems/', label: 'Development problems' },
+            { href: '/open-source/', label: 'Open source' },
+            { href: '/about/tech-stack/', label: 'Tech stack' },
             { href: SITE.githubOrg, label: 'GitHub', external: true },
-            { href: 'https://sneat.co', label: 'Sneat Co.', external: true },
-            { href: 'https://sneat.app', label: 'Sneat.app', external: true },
           ],
         },
       ],

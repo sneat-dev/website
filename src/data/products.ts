@@ -1,14 +1,22 @@
 /**
  * The Sneat.dev product catalogue, organised by the "context stack" — six
  * layers named for the question each answers (ADR 0020 §4). This module is the
- * single source of truth for the homepage grid, the /products catalogue, and
+ * single source of truth for the Tools, Libraries and Specs sections and
  * every per-product page. Facts are drawn from each product's own README
  * (2026-07-18); keep them honest and in step with the source repos.
  */
 
 export type LayerId = 'specify' | 'understand' | 'store' | 'build' | 'verify' | 'workbench';
 
-export type Status = 'stable' | 'beta' | 'spec' | 'coming-soon';
+export type CatalogSection = 'tools' | 'libraries' | 'specs';
+
+export const SECTION_LABEL: Record<CatalogSection, string> = {
+  tools: 'Tools',
+  libraries: 'Libraries',
+  specs: 'Specifications',
+};
+
+export type Status = 'released' | 'stable' | 'beta' | 'spec' | 'coming-soon';
 
 export interface Layer {
   id: LayerId;
@@ -25,6 +33,7 @@ export interface Product {
   /** Human-readable top-level route when it differs from the product key. */
   route?: string;
   name: string;
+  section: CatalogSection;
   layer: LayerId;
   status: Status;
   /** Short, punchy positioning line. */
@@ -97,6 +106,7 @@ export const PRODUCTS: Product[] = [
   // ── Specify ──────────────────────────────────────────────────────────────
   {
     slug: 'specscore',
+    section: 'specs',
     name: 'SpecScore',
     layer: 'specify',
     status: 'stable',
@@ -111,6 +121,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'meaninggraph',
+    section: 'tools',
     name: 'MeaningGraph',
     layer: 'specify',
     status: 'beta',
@@ -124,6 +135,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'graphspec',
+    section: 'specs',
     name: 'GraphSpec',
     layer: 'specify',
     status: 'spec',
@@ -136,7 +148,22 @@ export const PRODUCTS: Product[] = [
 
   // ── Understand ───────────────────────────────────────────────────────────
   {
+    slug: 'datatug',
+    section: 'tools',
+    name: 'DataTug',
+    layer: 'understand',
+    status: 'released',
+    tagline: 'Explore a database from its schema to its rows.',
+    blurb: 'Inspect tables, columns and relationships, then write and run queries from the terminal or the DataTug web app.',
+    kills: ['fragmentation'],
+    home: 'https://datatug.app/en/',
+    docs: 'https://github.com/datatug/datatug-cli#readme',
+    repo: 'https://github.com/datatug/datatug-cli',
+    kind: 'CLI and web application',
+  },
+  {
     slug: 'codegrapher',
+    section: 'tools',
     name: 'CodeGrapher',
     layer: 'understand',
     status: 'beta',
@@ -150,6 +177,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'tugql',
+    section: 'specs',
     name: 'TugQL',
     layer: 'understand',
     status: 'beta',
@@ -166,6 +194,7 @@ export const PRODUCTS: Product[] = [
     // DataTug return. It is a product rather than a developer tool, so if this
     // catalogue should stay strictly tools, this entry is the one to drop.
     slug: 'dashboardius',
+    section: 'tools',
     name: 'Dashboardius',
     layer: 'understand',
     status: 'beta',
@@ -181,6 +210,7 @@ export const PRODUCTS: Product[] = [
   // ── Store ────────────────────────────────────────────────────────────────
   {
     slug: 'ingitdb',
+    section: 'tools',
     name: 'inGitDB',
     layer: 'store',
     status: 'beta',
@@ -194,6 +224,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'openvaultdb',
+    section: 'specs',
     name: 'OpenVaultDB',
     layer: 'store',
     status: 'spec',
@@ -208,6 +239,7 @@ export const PRODUCTS: Product[] = [
   // ── Build ────────────────────────────────────────────────────────────────
   {
     slug: 'dalgo',
+    section: 'libraries',
     name: 'DALgo',
     layer: 'build',
     status: 'stable',
@@ -221,6 +253,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'bots-go-framework',
+    section: 'libraries',
     name: 'bots-go-framework',
     layer: 'build',
     status: 'beta',
@@ -236,6 +269,7 @@ export const PRODUCTS: Product[] = [
   // ── Verify ───────────────────────────────────────────────────────────────
   {
     slug: 'chatwright',
+    section: 'tools',
     name: 'Chatwright',
     layer: 'verify',
     status: 'beta',
@@ -249,6 +283,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'rehearse',
+    section: 'tools',
     name: 'Rehearse',
     layer: 'verify',
     status: 'beta',
@@ -265,6 +300,7 @@ export const PRODUCTS: Product[] = [
   // ── Workbench ────────────────────────────────────────────────────────────
   {
     slug: 'wb',
+    section: 'tools',
     route: 'workbench',
     name: 'Sneat Workbench',
     layer: 'workbench',
@@ -280,6 +316,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'cockpit',
+    section: 'tools',
     name: 'Sneat Cockpit',
     layer: 'workbench',
     status: 'beta',
@@ -296,6 +333,7 @@ export const PRODUCTS: Product[] = [
 export const COMPATIBILITY_PRODUCTS: Product[] = [
   {
     slug: 'modelspec',
+    section: 'specs',
     name: 'ModelSpec',
     layer: 'specify',
     status: 'spec',
@@ -311,7 +349,7 @@ export const COMPATIBILITY_PRODUCTS: Product[] = [
 ];
 
 export const productBySlug = (slug: string): Product | undefined =>
-  PRODUCTS.find((p) => p.slug === slug) ??
+  PRODUCTS.find((p) => p.slug === slug || p.route === slug) ??
   COMPATIBILITY_PRODUCTS.find((p) => p.slug === slug);
 
 export const productPath = (product: Product): string =>
@@ -321,6 +359,7 @@ export const productsInLayer = (id: LayerId): Product[] =>
   PRODUCTS.filter((p) => p.layer === id);
 
 export const STATUS_LABEL: Record<Status, string> = {
+  released: 'Released',
   stable: 'Stable',
   beta: 'Beta',
   spec: 'Spec',

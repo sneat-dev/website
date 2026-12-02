@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import RevealScript from '../../components/RevealScript.astro';
-import { PRODUCTS, COMPATIBILITY_PRODUCTS, layerById, productPath, type Product } from '../../data/products';
+import { PRODUCTS, COMPATIBILITY_PRODUCTS, SECTION_LABEL, productPath, type Product } from '../../data/products';
 
 export function getStaticPaths() {
   return [...PRODUCTS, ...COMPATIBILITY_PRODUCTS].filter((product) => !['wb', 'cockpit'].includes(product.slug)).map((product) => ({
@@ -15,7 +15,7 @@ interface Props {
   product: Product;
 }
 const { product } = Astro.props;
-const layer = layerById(product.layer);
+const sectionHref = `/${product.section}/`;
 const canonical = product.docs ?? product.home;
 ---
 
@@ -40,7 +40,7 @@ const canonical = product.docs ?? product.home;
           <>
             <p class="lead">
               {product.name}’s documentation lives on its own home. On sneat.dev we
-              keep one honest link to the canonical source rather than a stale copy.
+              link to the project’s maintained documentation.
             </p>
             <a class="btn btn-primary d-cta" href={canonical} rel="noopener" target="_blank">
               Open {product.name} docs ↗
@@ -50,9 +50,7 @@ const canonical = product.docs ?? product.home;
         ) : (
           <>
             <p class="lead">
-              Full documentation for {product.name} is still being written. It sits
-              in the <a href="/#stack"><b>{layer.name}</b></a> layer of the stack —
-              here’s where to look in the meantime.
+              Full documentation for {product.name} is still being written. The project overview gives its purpose and available resources.
             </p>
             <ul class="d-list">
               {product.repo && (
@@ -65,7 +63,7 @@ const canonical = product.docs ?? product.home;
                   <b>What it does</b> — <a href={productPath(product)}>the {product.name} overview</a>
               </li>
               <li>
-                <b>Where it fits</b> — <a href="/#stack">the context stack</a>
+                <b>Where it fits</b> — <a href={sectionHref}>{SECTION_LABEL[product.section]}</a>
               </li>
             </ul>
           </>

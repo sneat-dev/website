@@ -3,3 +3,11 @@
 /desk/ https://sneat.dev/cockpit/ 308
 /desk/docs https://sneat.dev/cockpit/docs/ 308
 /desk/docs/ https://sneat.dev/cockpit/docs/ 308
+
+# Former consumer CLI landing page. Both spellings go directly to its official install guide.
+/cli https://sneat.app/en/install/ 308
+/cli/ https://sneat.app/en/install/ 308
+
+# Preserve bookmarks to the former developer tools catalogue.
+/products https://sneat.dev/tools/ 308
+/products/ https://sneat.dev/tools/ 308

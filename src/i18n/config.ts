@@ -20,12 +20,12 @@ const base = createI18n({
 
 /**
  * @sneat/astro's default localeHref/routeFromPath prefix every non-home route
- * with the locale code (`/en/products/`), even for the default locale — the
+ * with the locale code (`/en/tools/`), even for the default locale — the
  * convention every OTHER multilingual Sneat landing follows, because they
  * really do nest pages under `src/pages/en/*`, `src/pages/ru/*`, etc.
  *
  * sneat.dev doesn't: per astro.config.mjs, this is a genuinely single-locale
- * site with FLAT, unprefixed routes (`/products/`, `/workbench/`, …) — no
+ * site with FLAT, unprefixed routes (`/tools/`, `/workbench/`, …) — no
  * `/en/*` page exists anywhere. Left alone, the shared Header/Footer nav and
  * every hreflang tag pointed at `/en/…`, which 404s on every single page.
  * Override the path functions to be the identity: this site has one locale,

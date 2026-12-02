@@ -1,65 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import Shift from '../components/Shift.astro';
-import Problems from '../components/Problems.astro';
-import Principles from '../components/Principles.astro';
-import ContextStack from '../components/ContextStack.astro';
-import ProductGrid from '../components/ProductGrid.astro';
-import WhySneat from '../components/WhySneat.astro';
-import OpenSource from '../components/OpenSource.astro';
-import CtaBand from '../components/CtaBand.astro';
-import FollowThrough from '../components/FollowThrough.astro';
-import RevealScript from '../components/RevealScript.astro';
 import { SITE } from '../config';
 ---
 
-<BaseLayout
-  title={`${SITE.name} — ${SITE.headline}`}
-  description={SITE.description}
-  productSwitcher
->
+<BaseLayout title={`${SITE.name} — ${SITE.headline}`} description={SITE.description}>
   <Hero />
-  <Shift />
-  <Problems />
-  <Principles />
-  <ContextStack />
-
-  <section id="products" class="section">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow">The toolkit</p>
-        <h2>Every tool, on its shelf.</h2>
-        <p>Independent, open-source, and useful on their own — grouped by the question each answers. Many carry their own brand and docs; this is the shared front door.</p>
-      </div>
-      <ProductGrid />
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="datatug-heading">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow">Built in the open</p>
-        <h2 id="datatug-heading">DataTug is our flagship product.</h2>
-        <p>DataTug helps developers explore database schemas, write and run queries, and understand their results. We use the Sneat developer toolkit, including Workbench, to coordinate the repository worktrees, checks and delivery behind it.</p>
-        <p><a href="https://datatug.app">Explore DataTug</a> · <a href="https://datatug.app/en/under-the-hood/tools-we-built/">See the tools we built it with</a></p>
-      </div>
-    </div>
-  </section>
-
-  <WhySneat />
-  <OpenSource />
-  <FollowThrough />
-  <CtaBand />
-
-  <RevealScript slot="scripts" />
 </BaseLayout>
-
-<style>
-  .center {
-    text-align: center;
-  }
-  #products .section-head.center p {
-    margin-inline: auto;
-  }
-</style>

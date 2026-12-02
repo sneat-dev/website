@@ -7,6 +7,7 @@ import { productBySlug } from '../data/products';
 
 const meaninggraph = productBySlug('meaninggraph')!;
 const graphspec = productBySlug('graphspec')!;
+const dataFormats = [productBySlug('tugql')!, productBySlug('openvaultdb')!];
 ---
 
 <BaseLayout
@@ -59,10 +60,22 @@ const graphspec = productBySlug('graphspec')!;
     </div>
   </section>
 
+  <section class="section" aria-labelledby="formats">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="formats">Data and query specifications</h2>
+        <p>Describe the shape of a query with TugQL, or explore OpenVaultDB’s model for storing private data and granting access.</p>
+      </div>
+      <div class="fam-grid">
+        {dataFormats.map((product) => <ProductCard product={product} />)}
+      </div>
+    </div>
+  </section>
   <RevealScript slot="scripts" />
 </BaseLayout>
 
 <style>
+  .section-head p a { text-decoration: underline; text-underline-offset: .15em; }
   .ss {
     position: relative;
     border-radius: var(--radius);
