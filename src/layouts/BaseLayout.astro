@@ -10,27 +10,28 @@ import '@fontsource-variable/jetbrains-mono/index.css';
 import '../styles/global.css';
 import SneatBaseLayout from '@sneat/astro/layouts/BaseLayout.astro';
 import { i18n } from '../i18n/config';
-import { getSite, getChrome } from '../data/site';
+import { getSite, getChrome, catalogForPath } from '../data/site';
 import DeveloperProducts from '../components/DeveloperProducts.astro';
 
 interface Props {
   title: string;
   description?: string;
-  productSwitcher?: boolean;
   /** Nav floats over a photographic/dark hero. */
   transparentNav?: boolean;
   noindex?: boolean;
   ogImage?: string;
 }
 
-const { title, description, productSwitcher = false, transparentNav = false, noindex = false, ogImage } = Astro.props;
+const { title, description, transparentNav = false, noindex = false, ogImage } = Astro.props;
 const site = getSite();
+const { pathname } = Astro.url;
+const catalog = catalogForPath(pathname);
 ---
 
 <SneatBaseLayout
   i18n={i18n}
   site={site}
-  chrome={getChrome({ productSwitcher })}
+  chrome={getChrome(pathname, catalog)}
   locale="en"
   title={title}
   description={description ?? site.description ?? ''}
@@ -40,7 +41,7 @@ const site = getSite();
   langSwitcher={false}
 >
   <slot name="head" slot="head" />
-  {productSwitcher && <DeveloperProducts />}
+  {catalog && <DeveloperProducts catalog={catalog} />}
   <slot />
   <slot name="scripts" slot="scripts" />
 </SneatBaseLayout>

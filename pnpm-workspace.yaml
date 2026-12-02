@@ -8,3 +8,5 @@ allowBuilds:
 # @sneat/astro was just published; exclude it from the minimum-release-age gate.
 minimumReleaseAgeExclude:
   - '@sneat/astro@0.2.1'
+patchedDependencies:
+  '@sneat/astro@0.2.1': patches/@sneat__astro@0.2.1.patch

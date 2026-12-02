@@ -19,6 +19,8 @@ on:
       - ".github/workflows/deploy.yml"
       - "astro.config.mjs"
       - "package.json"
+      - "pnpm-workspace.yaml"
+      - "patches/**"
       - "pnpm-lock.yaml"
       - "public/**"
       - "src/**"
@@ -71,7 +73,7 @@ jobs:
       - name: Smoke test
         run: |
           set -e
-          for route in / /products/ /specs/ /codegrapher/ /chatwright/ /rehearse/ /workbench/ /cockpit/ /og/default.png; do
+          for route in / /tools/ /libraries/ /datatug/ /dalgo/ /specs/ /codegrapher/ /chatwright/ /rehearse/ /workbench/ /cockpit/ /og/default.png; do
             code=000
             for attempt in {1..10}; do
               code=$(curl -s -o /dev/null -w "%{http_code}" "https://sneat.dev${route}")
@@ -95,6 +97,13 @@ jobs:
           for alias in /cli /cli/; do
             result=$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code} %{redirect_url}' "https://sneat.dev${alias}")
             if [ "$result" != '308 https://sneat.app/en/install/' ]; then
+              echo "::error::sneat.dev${alias} returned $result"
+              exit 1
+            fi
+          done
+          for alias in /products /products/; do
+            result=$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code} %{redirect_url}' "https://sneat.dev${alias}?source=deploy-smoke")
+            if [ "$result" != '308 https://sneat.dev/tools/?source=deploy-smoke' ]; then
               echo "::error::sneat.dev${alias} returned $result"
               exit 1
             fi

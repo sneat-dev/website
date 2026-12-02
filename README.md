@@ -30,7 +30,7 @@ src/
   styles/              tokens.css (brand) + global.css (base + utilities)
   layouts/BaseLayout.astro   Thin wrapper over @sneat/astro's BaseLayout
   components/          Homepage + shared sections
-  pages/               Home, /tools, /specs, /open-source, /problems,
+  pages/               Home, /tools, /libraries, /specs, /open-source, /problems,
                        the dedicated /cockpit/ pages and generated catalogue pages
 ```
 
@@ -46,16 +46,16 @@ pnpm deploy     # build + wrangler deploy (Cloudflare)
 
 ## Adding a product
 
-Add an entry to `src/data/products.ts` under the right stack layer. The homepage
-grid, the `/tools/` catalogue and a `/{slug}/` page are generated from it — no
-new templates needed.
+Set the section and layer in `src/data/products.ts`. Tools and libraries have separate directories at `/tools/` and `/libraries/`; individual guide URLs stay stable. The homepage features selected workflows.
 
 Photography credits and licenses: see `PHOTO_CREDITS.md`.
 
 
 ## Product routes
 
-This site builds `/`, the catalogue and `/cockpit/{,ai-agents/,machines/,docs/}`.
+The shared-header patch makes the CTA optional and exposes the current navigation section to assistive technology.
+
+This site builds `/`, the directories and `/cockpit/{,ai-agents/,machines/,docs/}`.
 Workbench marketing and its sitemap are served by `sneat-dev/workbench-web` at
 `/workbench/`. The apex robots file advertises both sitemap indexes. The signed-in
 Cockpit app is hosted separately at `cockpit.sneat.dev`; the local app runs through

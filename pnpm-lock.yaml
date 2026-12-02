@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@sneat/astro@0.2.1': 9df1a440a822986bf806aa8f3d4c9a1b0a2603a067ddcadc88720e2c571d651c
+
 importers:
 
   .:
@@ -22,7 +25,7 @@ importers:
         version: 5.2.10
       '@sneat/astro':
         specifier: ^0.2.1
-        version: 0.2.1(astro@7.1.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.2)(@types/node@24.13.3)(yaml@2.9.0))
+        version: 0.2.1(patch_hash=9df1a440a822986bf806aa8f3d4c9a1b0a2603a067ddcadc88720e2c571d651c)(astro@7.1.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.2)(@types/node@24.13.3)(yaml@2.9.0))
       astro:
         specifier: ^7.0.0
         version: 7.1.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.2)(@types/node@24.13.3)(yaml@2.9.0)
@@ -2778,7 +2781,7 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@sneat/astro@0.2.1(astro@7.1.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.2)(@types/node@24.13.3)(yaml@2.9.0))':
+  '@sneat/astro@0.2.1(patch_hash=9df1a440a822986bf806aa8f3d4c9a1b0a2603a067ddcadc88720e2c571d651c)(astro@7.1.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.2)(@types/node@24.13.3)(yaml@2.9.0))':
     dependencies:
       astro: 7.1.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.2)(@types/node@24.13.3)(yaml@2.9.0)
 

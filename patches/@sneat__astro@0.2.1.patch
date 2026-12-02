@@ -1,0 +1,62 @@
+diff --git a/src/components/Header.astro b/src/components/Header.astro
+index be6ce08b4fdce7ff6f39446b7550ba0e4e4a158a..ea05fadb86e7f45b4cba3f5c7bb15ccf0ac28505 100644
+--- a/src/components/Header.astro
++++ b/src/components/Header.astro
+@@ -68,6 +68,7 @@ const resolve = makeHrefResolver(i18n, locale, site);
+             <li>
+               <a
+                 href={resolve(l.href)}
++                aria-current={l.ariaCurrent}
+                 rel={l.external ? 'noopener' : undefined}
+                 target={l.external ? '_blank' : undefined}
+               >
+@@ -79,17 +80,17 @@ const resolve = makeHrefResolver(i18n, locale, site);
+       </ul>
+     </nav>
+ 
+-    <div class="nav-end">
+-      {langSwitcher && <LangSwitcher i18n={i18n} locale={locale} label={langLabel} />}
+-      <a
+-        href={resolve(chrome.cta.href)}
+-        class="btn signin"
+-        data-track="nav-cta"
+-      >
+-        <span class="cta-full">{chrome.cta.label}</span>
+-        {chrome.cta.labelShort && <span class="cta-short">{chrome.cta.labelShort}</span>}
+-      </a>
+-    </div>
++    {(langSwitcher || chrome.cta) && (
++      <div class="nav-end">
++        {langSwitcher && <LangSwitcher i18n={i18n} locale={locale} label={langLabel} />}
++        {chrome.cta && (
++          <a href={resolve(chrome.cta.href)} class="btn signin" data-track="nav-cta">
++            <span class="cta-full">{chrome.cta.label}</span>
++            {chrome.cta.labelShort && <span class="cta-short">{chrome.cta.labelShort}</span>}
++          </a>
++        )}
++      </div>
++    )}
+   </div>
+ </header>
+ 
+diff --git a/src/config/index.ts b/src/config/index.ts
+index 9eccf01351f5711294bfc5a9a85a0176f90f13c4..c6cc2e308a3249b9397986a288d78eb99371a2cf 100644
+--- a/src/config/index.ts
++++ b/src/config/index.ts
+@@ -11,6 +11,7 @@
+ import type { I18n } from '../i18n/index';
+ 
+ export interface NavLink {
++  ariaCurrent?: 'page' | 'location';
+   /**
+    * Raw href, resolved per-locale by the component via `makeHrefResolver`:
+    *   '#features' → '/ru/#features'  (anchor on the locale's own home)
+@@ -87,7 +88,7 @@ export interface SiteChrome {
+   /** Primary navigation (raw hrefs). */
+   nav: NavLink[];
+   /** Header call-to-action. */
+-  cta: { href: string; label: string; labelShort?: string };
++  cta?: { href: string; label: string; labelShort?: string };
+   footer: {
+     /** One-line blurb under the footer brand. */
+     tagline: string;
