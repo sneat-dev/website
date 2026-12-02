@@ -11,7 +11,7 @@ Images are stored optimized in `public/photos/` and `public/og/`.
 |------|---------|--------------|--------------------|---------|
 | `photos/origin.jpg` | Homepage — "Why Sneat" band | Jakub Żerdzicki | https://unsplash.com/photos/FjtWczJWRlc | Unsplash License |
 
-### Problem cards ("Sound familiar?")
+### [Development problems](https://sneat.dev/problems/) (original “Sound familiar?” photographs)
 
 | File | Problem | Photographer | Source (canonical) | License |
 |------|---------|--------------|--------------------|---------|
