@@ -277,13 +277,33 @@ code {
   --nav-border: transparent;
 }
 
-/* Keep both catalogue destinations in the masthead at every viewport. */
-.site-header .bar .primary { display: block; margin-left: auto; }
-.site-header .bar .primary a[aria-current] { color: var(--color-text); font-weight: 800; }
+/* Read the masthead as one phrase, with three separate link targets. */
+.site-header .container.bar {
+  --masthead-gap: .5rem;
+  --masthead-icon: 25px;
+  gap: var(--masthead-gap);
+}
+.site-header .container.bar .brand { align-items: center; white-space: nowrap; }
+.site-header .brand::before {
+  content: "";
+  width: var(--masthead-icon);
+  height: var(--masthead-icon);
+  margin-right: .4rem;
+  background: url('/favicon.svg') center / contain no-repeat;
+}
+.site-header .container.bar .primary { display: block; margin-left: 0; }
+.site-header .container.bar .primary ul,
+.site-header .container.bar .primary li { display: flex; align-items: center; gap: var(--masthead-gap); }
+.site-header .primary li:first-child::before { content: "—" / ""; }
+.site-header .primary li + li::before { content: "&" / ""; }
+.site-header .primary li::before { color: var(--color-text-muted); }
+.site-header .container.bar .primary a { display: block; padding-block: .5rem; font-size: 1.06rem; }
+.site-header .container.bar .primary a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.site-header .container.bar .primary a[aria-current] { color: var(--color-text); font-weight: 800; }
 @media (max-width: 600px) {
-  .site-header .bar { min-height: 52px; }
-  .site-header .bar .primary ul { gap: 1.15rem; }
-  .site-header .bar .primary a { display: block; padding-block: .5rem; font-size: .95rem; }
+  .site-header .container.bar { --masthead-gap: .3rem; --masthead-icon: 22px; min-height: 52px; }
+  .site-header .container.bar .brand { font-size: 1.12rem; }
+  .site-header .container.bar .primary a { font-size: .94rem; }
 }
 
 /* ── Footer: brand + all three link groups on one row ─────────────────────────
