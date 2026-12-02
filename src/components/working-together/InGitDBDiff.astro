@@ -1,0 +1,142 @@
+---
+import { compareTitles, languages, revisions } from '../../data/working-together/ingitdb/comparison';
+import schema from '../../data/working-together/ingitdb/definition.yaml?raw';
+
+const rows = compareTitles('en');
+const dataURL = 'https://github.com/ingitdb/demo-ingitdb/tree/626ccb4d5a423a8254eaa50e967a7b0d099e4f05/modules/todo/tags';
+---
+<ingitdb-record-diff class="reader">
+  <header class="reader-header">
+    <div><p class="eyebrow">Interactive example · inGitDB</p><h2>Review a collection change.</h2></div>
+    <code class="collection">todo.tags</code>
+  </header>
+  <p class="reader-intro">The published snapshot comes from inGitDB’s demo repository. The proposed edit adds a study tag, removes the private tag, and updates translations. Each JSON key is a stable record ID.</p>
+  <form class="controls" hidden>
+    <label>View<select name="view"><option value="compare">Compare revisions</option><option value="published">Published records</option><option value="proposed">Proposed records</option></select></label>
+    <label>Title language<select name="language">{Object.entries(languages).map(([code, name]) => <option value={code}>{name} ({code})</option>)}</select></label>
+    <label class="unchanged"><input type="checkbox" name="unchanged" /> Show unchanged</label>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <caption aria-live="polite">English titles · {rows.filter(row => row.change !== 'Unchanged').length} changes across {rows.length} record IDs</caption>
+      <thead><tr><th scope="col">Record ID</th><th scope="col" data-column="change">Change</th><th scope="col" data-column="before">Published</th><th scope="col" data-column="after">Proposed</th></tr></thead>
+      <tbody>{rows.filter(row => row.change !== 'Unchanged').map(row => (
+        <tr data-change={row.change}>
+          <th scope="row"><code>{row.id}</code></th>
+          <td><span class="status">{row.change}</span></td>
+          <td class="before">{row.before ?? '—'}</td>
+          <td class="after">{row.after ?? '—'}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+  </div>
+  <p class="field-note"><span data-label>Comparing</span> <code>titles.<span data-language>en</span></code>. A dash means the record or value is absent in that revision.</p>
+  <details class="source"><summary>Inspect the collection files</summary>
+    <p>Both snapshots use the same schema. The translations are stored in the <code>titles</code> map of each record.</p>
+    <details><summary>Collection schema · .collection/definition.yaml</summary><pre><code>{schema.trimEnd()}</code></pre></details>
+    <details><summary>Published · tags.json</summary><pre><code>{JSON.stringify(revisions.published, null, 2)}</code></pre></details>
+    <details><summary>Proposed · tags.json</summary><pre><code>{JSON.stringify(revisions.proposed, null, 2)}</code></pre></details>
+    <a href={dataURL}>View the published collection on GitHub</a>
+  </details>
+</ingitdb-record-diff>
+
+<script>
+  import { compareTitles, languages, revisions, type Language, type View } from '../../data/working-together/ingitdb/comparison';
+
+  class InGitDBRecordDiff extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('form')!.hidden = false;
+      this.addEventListener('change', this.render);
+      this.render();
+    }
+
+    disconnectedCallback() { this.removeEventListener('change', this.render); }
+
+    private render = () => {
+      const form = this.querySelector('form')!;
+      const view = (form.elements.namedItem('view') as HTMLSelectElement).value as View;
+      const language = (form.elements.namedItem('language') as HTMLSelectElement).value as Language;
+      const includeUnchanged = (form.elements.namedItem('unchanged') as HTMLInputElement).checked;
+      const comparison = view === 'compare';
+      const rows = compareTitles(language);
+      const changes = rows.filter(row => row.change !== 'Unchanged');
+      const visible = comparison
+        ? (includeUnchanged ? rows : changes)
+        : rows.filter(row => Object.hasOwn(revisions[view], row.id));
+      form.querySelector<HTMLElement>('.unchanged')!.hidden = !comparison;
+      this.querySelector('[data-label]')!.textContent = comparison ? 'Comparing' : 'Showing';
+      this.querySelector('[data-language]')!.textContent = language;
+      this.querySelector<HTMLElement>('[data-column="change"]')!.hidden = !comparison;
+      this.querySelector<HTMLElement>('[data-column="before"]')!.hidden = view === 'proposed';
+      this.querySelector<HTMLElement>('[data-column="after"]')!.hidden = view === 'published';
+      const caption = comparison
+        ? `${changes.length} changes across ${rows.length} record IDs`
+        : `${visible.length} ${view} records`;
+      this.querySelector('caption')!.textContent = `${languages[language]} titles · ${caption}`;
+
+      const body = this.querySelector('tbody')!;
+      body.replaceChildren(...visible.map(item => {
+        const row = document.createElement('tr');
+        row.dataset.change = comparison ? item.change : '';
+        const key = document.createElement('th');
+        key.scope = 'row';
+        const code = document.createElement('code');
+        code.textContent = item.id;
+        key.append(code);
+        row.append(key);
+        if (comparison) {
+          const status = document.createElement('span');
+          status.className = 'status';
+          status.textContent = item.change;
+          row.insertCell().append(status);
+        }
+        if (view !== 'proposed') {
+          const oldCell = row.insertCell();
+          oldCell.className = 'before';
+          oldCell.textContent = item.before ?? '—';
+        }
+        if (view !== 'published') {
+          const newCell = row.insertCell();
+          newCell.className = 'after';
+          newCell.textContent = item.after ?? '—';
+        }
+        return row;
+      }));
+    };
+  }
+  if (!customElements.get('ingitdb-record-diff')) customElements.define('ingitdb-record-diff', InGitDBRecordDiff);
+</script>
+
+<style>
+  .reader { display:block; min-width:0; color:#172d32; background:#fff; border:1px solid #bdceca; border-radius:.85rem; padding:clamp(1rem,3vw,2rem); }
+  .reader-header,.controls { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.15rem; }
+  .reader-header { justify-content:space-between; }
+  .reader-header .eyebrow { color:#3e665e; margin:0 0 .4rem; }
+  .reader h2 { margin:0; color:#172f30; font-size:clamp(1.75rem,4vw,2.7rem); }
+  .collection { background:#e9f1ed; border:1px solid #bbcec5; color:#24463d; border-radius:.35rem; padding:.15rem .5rem; }
+  .reader-intro { max-width:76ch; margin:.9rem 0 1.1rem; }
+  .controls { align-items:flex-end; padding-block: .9rem; border-block:1px solid #d5dfdc; margin-bottom:1rem; }
+  .controls label { display:grid; gap:.23rem; font-size:.84rem; font-weight:650; }
+  .controls select { max-width:100%; min-height:2.4rem; border:1px solid #879d96; border-radius:.35rem; background:#fff; color:#172d32; padding:.3rem .6rem; font:inherit; }
+  .controls .unchanged { display:flex; align-items:center; gap:.4rem; min-height:2.4rem; }
+  .controls input { accent-color:#285b4c; }
+  .reader :global([hidden]) { display:none !important; }
+  .table-wrap { min-width:0; }
+  .reader table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left; font-size:clamp(.78rem,2vw,.97rem); }
+  .reader caption { text-align:left; color:#425e54; font-size:.86rem; padding:0 0 .5rem; }
+  .reader th,.reader :global(td),.reader :global(tbody th) { padding:.6rem .5rem; overflow-wrap:anywhere; border-bottom:1px solid #d5dfdc; }
+  .reader thead { background:#edf3ef; }
+  .reader :global(tbody code) { background:none; padding:0; color:inherit; }
+  .reader :global(.status) { font-weight:600; }
+  .reader :global(tr[data-change="Added"] .after),.reader :global(tr[data-change="Changed"] .after) { background:#e6f4eb; color:#214b34; }
+  .reader :global(tr[data-change="Removed"] .before),.reader :global(tr[data-change="Changed"] .before) { background:#faece9; color:#6c3435; }
+  .field-note,.source p { margin:.75rem 0; color:#465d54; font-size:.85rem; }
+  .source { margin-top:1rem; border-top:1px solid #d5dfdc; padding-top:.7rem; }
+  .source summary { cursor:pointer; font-weight:650; color:#244f43; }
+  .source details { margin:.5rem 0; }
+  .source details summary,.source a { font-size:.87rem; }
+  .source pre { overflow:auto; max-height:18rem; padding:.8rem; border-radius:.35rem; background:#1b2928; color:#e7f2e9; font-size:.8rem; }
+  .source a { display:inline-block; margin-top:.4rem; text-decoration:underline; }
+  .reader :focus-visible { outline:2px solid #4d46ae; outline-offset:3px; }
+  @media(max-width:480px) { .reader { padding:.8rem; } .controls { gap:.45rem; } .controls label { font-size:.78rem; } .reader th,.reader :global(td),.reader :global(tbody th) { padding:.5rem .2rem; } }
+</style>

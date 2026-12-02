@@ -1,0 +1,38 @@
+{
+  "work": {
+    "titles": {
+      "en": "Project work",
+      "ru": "Работа",
+      "es": "Trabajo",
+      "fr": "Travail",
+      "de": "Projektarbeit"
+    }
+  },
+  "home": {
+    "titles": {
+      "en": "Home",
+      "ru": "Дом",
+      "es": "Casa",
+      "fr": "Domicile",
+      "de": "Zuhause"
+    }
+  },
+  "personal": {
+    "titles": {
+      "en": "Personal",
+      "ru": "Личное",
+      "es": "Personal",
+      "fr": "Personnel",
+      "de": "Persönlich"
+    }
+  },
+  "study": {
+    "titles": {
+      "en": "Study",
+      "ru": "Учёба",
+      "es": "Estudio",
+      "fr": "Études",
+      "de": "Studium"
+    }
+  }
+}
