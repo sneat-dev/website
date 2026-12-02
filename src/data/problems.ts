@@ -29,7 +29,7 @@ export const PROBLEMS: Problem[] = [
     layer: 'specify',
     killedBy: ['specscore', 'graphspec'],
     photo: '/photos/problems/doc-rot.jpg',
-    alt: 'Stacks of old, yellowing documents gathering dust',
+    alt: 'Rows of old books lining a library balcony',
   },
   {
     id: 'fragmentation',
@@ -38,7 +38,7 @@ export const PROBLEMS: Problem[] = [
     layer: 'understand',
     killedBy: ['tugql', 'codegrapher', 'ingitdb'],
     photo: '/photos/problems/fragmentation.jpg',
-    alt: 'Scattered scraps of paper and notes strewn apart',
+    alt: 'Loose sheets of paper overlapping at different angles',
   },
   {
     id: 'ai-context',
@@ -47,7 +47,7 @@ export const PROBLEMS: Problem[] = [
     layer: 'workbench',
     killedBy: ['specscore', 'codegrapher', 'wb'],
     photo: '/photos/problems/ai-context.jpg',
-    alt: 'An empty road disappearing into dense fog',
+    alt: 'A lone figure on a forest path disappearing into fog',
   },
   {
     id: 'complexity',
@@ -56,7 +56,7 @@ export const PROBLEMS: Problem[] = [
     layer: 'understand',
     killedBy: ['codegrapher', 'graphspec', 'dalgo'],
     photo: '/photos/problems/complexity.jpg',
-    alt: 'A dense, tangled mess of cables and wires',
+    alt: 'Cables hanging down the back of a bank of servers',
   },
   {
     id: 'own-data',
@@ -65,7 +65,7 @@ export const PROBLEMS: Problem[] = [
     layer: 'store',
     killedBy: ['ingitdb', 'openvaultdb'],
     photo: '/photos/problems/own-data.jpg',
-    alt: 'A heavy chain and padlock on a steel gate',
+    alt: 'A chain and padlock securing a wire-mesh gate',
   },
   {
     id: 'chaos',
@@ -74,7 +74,7 @@ export const PROBLEMS: Problem[] = [
     layer: 'specify',
     killedBy: ['specscore', 'wb'],
     photo: '/photos/problems/chaos.jpg',
-    alt: 'A chaotic, cluttered and overwhelmed workspace',
+    alt: 'A desk crowded with notebooks, electronics and cables',
   },
 ];
 

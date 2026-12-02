@@ -17,11 +17,12 @@ import { productBySlug, productPath, layerById } from '../data/products';
     lead="Every tool here exists because of a specific, recognisable problem. Here they are — with the part of the stack that answers each."
   />
 
-  <section class="section">
+  <section class="section section--tight">
     <div class="container prob-list">
       {
         PROBLEMS.map((p, i) => (
-          <article class="prow" data-reveal>
+          <article class="prow prow--illustrated" data-reveal>
+            <img class="prow-photo" src={p.photo} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
             <div class="prow-l">
               <span class="prow-idx mono">{String(i + 1).padStart(2, '0')}</span>
               <h2>{p.name}</h2>
@@ -78,14 +79,26 @@ import { productBySlug, productPath, layerById } from '../data/products';
     border-top: 1px solid var(--color-border);
     align-items: start;
   }
+  .prow--illustrated {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .prow-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
   .prow:first-child {
+    padding-top: 0;
     border-top: 0;
   }
   .prow-idx {
     display: inline-block;
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--ember-strong);
+    color: color-mix(in srgb, var(--ember-strong) 72%, var(--color-text));
     margin-bottom: 0.6rem;
   }
   .prow-l h2 {
@@ -100,7 +113,7 @@ import { productBySlug, productPath, layerById } from '../data/products';
   }
   .prow-layer {
     font-size: 0.8rem;
-    color: var(--color-text-faint);
+    color: var(--color-text-muted);
   }
   .prow-layer b,
   .prow-kicker {
@@ -142,6 +155,11 @@ import { productBySlug, productPath, layerById } from '../data/products';
   .prow--summary .prow-r {
     display: flex;
     align-items: center;
+  }
+  @media (min-width: 761px) and (max-width: 990px) {
+    .prow--illustrated { grid-template-columns: 1fr 1.2fr; }
+    .prow--illustrated .prow-r { grid-column: 2; }
+    .prow-photo { grid-row: span 2; }
   }
   @media (max-width: 760px) {
     .prow {
