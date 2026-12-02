@@ -7,8 +7,10 @@ import RevealScript from '../../components/RevealScript.astro';
 
 <BaseLayout title="Developer tools — Sneat.dev" description="Explore Sneat command-line tools and web applications for development workflows, database exploration, code navigation and testing.">
   <PageHead title="Developer tools" lead="Run checks across repositories with Workbench, explore a database with DataTug, or trace a symbol through your codebase with CodeGrapher.">
-    <a class="btn btn-ghost" href="/libraries/">Browse libraries</a>
-    <a class="btn btn-ghost" href="/specs/">Explore specifications</a>
+    <div class="directory-links">
+      <a class="btn btn-ghost" href="/libraries/">Browse libraries</a>
+      <a class="btn btn-ghost" href="/specs/">Explore specifications</a>
+    </div>
   </PageHead>
   <section class="section" aria-label="Developer tool directory">
     <div class="container">
@@ -17,3 +19,7 @@ import RevealScript from '../../components/RevealScript.astro';
   </section>
   <RevealScript slot="scripts" />
 </BaseLayout>
+
+<style>
+  .directory-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+</style>
