@@ -19,13 +19,17 @@ export function getSite(): SiteMeta {
   };
 }
 
-export function getChrome(): SiteChrome {
+export const developerProducts = [
+  { href: '/workbench/', label: 'Workbench CLI' },
+  { href: '/cockpit/', label: 'Cockpit UI' },
+] as const;
+
+export function getChrome({ productSwitcher = false } = {}): SiteChrome {
   return {
     brand: SITE.brand,
     tld: SITE.tld,
     nav: [
-      { href: '/workbench/', label: 'Workbench' },
-      { href: '/cockpit/', label: 'Cockpit' },
+      ...(productSwitcher ? [] : developerProducts),
       { href: '/products/', label: 'Products' },
       { href: '/specs/', label: 'Specs' },
       { href: '/open-source/', label: 'Open Source' },

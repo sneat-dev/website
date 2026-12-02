@@ -25,7 +25,7 @@ const schema = section
   ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: links.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })) }
   : { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Sneat Cockpit', url: canonical, applicationCategory: 'DeveloperApplication', description, sameAs: 'https://cockpit.sneat.dev/' };
 ---
-<BaseLayout title={title} description={description} ogImage={image}>
+<BaseLayout productSwitcher title={title} description={description} ogImage={image}>
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <div class="ck">
     <div class="ck-bar"><div class="container ck-bar-content">
