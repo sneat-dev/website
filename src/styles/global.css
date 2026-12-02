@@ -279,7 +279,7 @@ code {
 
 /* Keep both catalogue destinations in the masthead at every viewport. */
 .site-header .bar .primary { display: block; margin-left: auto; }
-.site-header .primary a[aria-current] { color: var(--color-text); font-weight: 800; }
+.site-header .bar .primary a[aria-current] { color: var(--color-text); font-weight: 800; }
 @media (max-width: 600px) {
   .site-header .bar { min-height: 52px; }
   .site-header .bar .primary ul { gap: 1.15rem; }
