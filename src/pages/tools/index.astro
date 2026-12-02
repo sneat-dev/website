@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import RevealScript from '../../components/RevealScript.astro';
+---
+
+<BaseLayout title="Developer tools — Sneat.dev" description="Explore Sneat command-line tools and web applications for development workflows, database exploration, code navigation and testing.">
+  <PageHead title="Developer tools" lead="Run checks across repositories with Workbench, explore a database with DataTug, or trace a symbol through your codebase with CodeGrapher.">
+    <a class="btn btn-ghost" href="/libraries/">Browse libraries</a>
+    <a class="btn btn-ghost" href="/specs/">Explore specifications</a>
+  </PageHead>
+  <section class="section" aria-label="Developer tool directory">
+    <div class="container">
+      <ProductGrid section="tools" />
+    </div>
+  </section>
+  <RevealScript slot="scripts" />
+</BaseLayout>

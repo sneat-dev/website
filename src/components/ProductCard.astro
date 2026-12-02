@@ -5,8 +5,9 @@ import StatusPill from './StatusPill.astro';
 
 interface Props {
   product: Product;
+  heading?: 'h2' | 'h3';
 }
-const { product } = Astro.props;
+const { product, heading: Heading = 'h3' } = Astro.props;
 const killed = product.kills.map((id) => problemById(id)?.name).filter(Boolean).slice(0, 2);
 
 // Each tool card is a dark terminal window with its own deep colour + accent.
@@ -15,6 +16,7 @@ const THEME: Record<string, { bg: string; ac: string }> = {
   specscore: { bg: '#0c1a15', ac: '#34d399' },
   meaninggraph: { bg: '#111233', ac: '#8b8bff' },
   graphspec: { bg: '#191233', ac: '#b48bff' },
+  datatug: { bg: '#08212a', ac: '#63d2db' },
   codegrapher: { bg: '#0b1630', ac: '#5aa8ff' },
   tugql: { bg: '#08201e', ac: '#3fd6c9' },
   ingitdb: { bg: '#0d1b12', ac: '#5fd08a' },
@@ -39,7 +41,7 @@ const theme = THEME[product.slug] ?? { bg: '#101020', ac: '#8b8bff' };
     <StatusPill status={product.status} />
   </div>
   <div class="pcard-body">
-    <h3>{product.name}</h3>
+    <Heading class="pcard-name">{product.name}</Heading>
     <p class="pcard-tag">{product.tagline}</p>
     <p class="pcard-blurb">{product.blurb}</p>
     <div class="pcard-foot">
@@ -117,7 +119,7 @@ const theme = THEME[product.slug] ?? { bg: '#101020', ac: '#8b8bff' };
     flex: 1;
     padding: 1.25rem 1.4rem 1.2rem;
   }
-  .pcard-body h3 {
+  .pcard-name {
     margin: 0 0 0.45rem;
     font-size: 1.28rem;
     color: #fff;
