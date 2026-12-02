@@ -346,3 +346,7 @@ code {
     transition: none;
   }
 }
+
+.site-header:not(.site-header--transparent) .brand .tld {
+  color: var(--color-accent-strong);
+}
