@@ -38,7 +38,7 @@ const primary = product.docs
     ? { href: product.home, label: `Visit ${product.name}`, ext: true }
     : product.repo
       ? { href: product.repo, label: isSoon ? 'Watch on GitHub' : 'View on GitHub', ext: true }
-      : { href: '/products/', label: 'All tools', ext: false };
+      : { href: '/tools/', label: 'All tools', ext: false };
 
 const meta: { k: string; v: string; href?: string }[] = [
   { k: 'Layer', v: layer.name, href: '/#stack' },
@@ -61,7 +61,7 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
       {product.repo && primary.href !== product.repo && (
         <a class="btn btn-ghost" href={product.repo} rel="noopener" target="_blank">GitHub ↗</a>
       )}
-      <a class="btn btn-ghost" href="/products/">← All tools</a>
+      <a class="btn btn-ghost" href="/tools/">← All tools</a>
     </div>
   </PageHead>
 
@@ -71,7 +71,7 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
         {isSoon && (
           <div class="soon-banner">
             <StatusPill status="coming-soon" />
-            <span>{product.name} is in the workshop. <a href="/cli/">Follow along →</a></span>
+            <span>{product.name} is in development.</span>
           </div>
         )}
 
@@ -101,7 +101,7 @@ if (product.repo) meta.push({ k: 'Source', v: 'GitHub', href: product.repo });
           ) : (
             <p>
               Full docs are coming. For now, the specification and source live on{' '}
-              <a href={product.repo ?? '/products/'} rel="noopener" target="_blank">GitHub ↗</a>,
+              <a href={product.repo ?? '/tools/'} rel="noopener" target="_blank">GitHub ↗</a>,
               and <a href={`${productPath(product)}docs/`}>this page</a> will grow into the docs home.
             </p>
           )}

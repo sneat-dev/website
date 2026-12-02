@@ -30,7 +30,7 @@ src/
   styles/              tokens.css (brand) + global.css (base + utilities)
   layouts/BaseLayout.astro   Thin wrapper over @sneat/astro's BaseLayout
   components/          Homepage + shared sections
-  pages/               Home, /products, /specs, /open-source, /problems, /cli,
+  pages/               Home, /tools, /specs, /open-source, /problems,
                        the dedicated /cockpit/ pages and generated catalogue pages
 ```
 
@@ -47,7 +47,7 @@ pnpm deploy     # build + wrangler deploy (Cloudflare)
 ## Adding a product
 
 Add an entry to `src/data/products.ts` under the right stack layer. The homepage
-grid, the `/products` catalogue and a `/{slug}/` page are generated from it — no
+grid, the `/tools/` catalogue and a `/{slug}/` page are generated from it — no
 new templates needed.
 
 Photography credits and licenses: see `PHOTO_CREDITS.md`.
