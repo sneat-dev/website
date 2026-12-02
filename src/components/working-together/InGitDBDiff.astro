@@ -33,9 +33,9 @@ const dataURL = 'https://github.com/ingitdb/demo-ingitdb/tree/626ccb4d5a423a8254
   <p class="field-note"><span data-label>Comparing</span> <code>titles.<span data-language>en</span></code>. A dash means the record or value is absent in that revision.</p>
   <details class="source"><summary>Inspect the collection files</summary>
     <p>Both snapshots use the same schema. The translations are stored in the <code>titles</code> map of each record.</p>
-    <details><summary>Collection schema · .collection/definition.yaml</summary><pre><code>{schema.trimEnd()}</code></pre></details>
-    <details><summary>Published · tags.json</summary><pre><code>{JSON.stringify(revisions.published, null, 2)}</code></pre></details>
-    <details><summary>Proposed · tags.json</summary><pre><code>{JSON.stringify(revisions.proposed, null, 2)}</code></pre></details>
+    <details><summary>Collection schema · .collection/definition.yaml</summary><pre tabindex="0"><code>{schema.trimEnd()}</code></pre></details>
+    <details><summary>Published · tags.json</summary><pre tabindex="0"><code>{JSON.stringify(revisions.published, null, 2)}</code></pre></details>
+    <details><summary>Proposed · tags.json</summary><pre tabindex="0"><code>{JSON.stringify(revisions.proposed, null, 2)}</code></pre></details>
     <a href={dataURL}>View the published collection on GitHub</a>
   </details>
 </ingitdb-record-diff>

@@ -25,7 +25,7 @@ const graph = 'https://codegrapher.dev/github.com/specscore/specscore-cli';
     <div><p class="kicker">Inside a CodeGrapher change report</p><h2 id="graph-change">Same signature.<br />Different calculation.</h2><p>A service-fee branch changes how <code>Total</code> calculates a price. CodeGrapher compared two commits in a small Go example. The report shows a modified function and the new calls it makes, even though its signature stayed the same.</p></div>
     <div class="report"><p><code>{comparison.head.ref}</code><br /><small>{comparison.base.commit.slice(0,8)} → {comparison.head.commit.slice(0,8)}</small></p>
     <strong>Modified · Total</strong><ul>{comparison.relationships.filter(edge=>edge.kind === 'calls').map(edge=><li><code>{edge.source} → {edge.target}</code> <small>call reference added</small></li>)}</ul>
-    <details><summary>Inspect the comparison JSON</summary><pre><code>{JSON.stringify(comparison, null, 2)}</code></pre></details></div>
+    <details><summary>Inspect the comparison JSON</summary><pre tabindex="0"><code>{JSON.stringify(comparison, null, 2)}</code></pre></details></div>
   </div></section>
   <section class="data" id="data-diff"><div class="container"><InGitDBDiff /></div></section>
   <section class="container end"><div><p class="kicker">Back to the branch</p><h2>Decide while you still remember.</h2><p>Local Cockpit connects the task, machine and Git worktree. Bring the evidence back to that decision before the next task takes over.</p></div><a class="try" href="/cockpit/">Explore Sneat Cockpit →</a></section>
