@@ -12,9 +12,9 @@ import Screen from '../../components/cockpit/Screen.astro';
     <Screen name="home" alt="Cockpit Home with its Needs you queue and the repositories and machines associated with each task" caption="Local Cockpit · Home" eager />
   </div></header>
   <section id="features" class="container ck-section ck-editorial">
-    <div><h2>Which task can you move forward?</h2></div>
-    <div><p class="ck-lead">A failed check on your laptop. An agent still running on a VM. Another branch waiting for review. Each makes sense once you can see which task it belongs to.</p>
-    <p>In local Cockpit, start in <strong>Needs you</strong> to find the reason a task is blocked. Open it to see its worktrees, agents and pull requests together. <strong>Ready to land</strong> brings work with green, mergeable pull requests back into view.</p></div>
+    <div><h2>What did your last session leave behind?</h2></div>
+    <div><p class="ck-lead">You switch tasks. An agent exits. Its branch and worktree stick around. While the change is still fresh in your mind, you can decide what to land, what to keep and what to retire.</p>
+    <p>In local Cockpit, <strong>Needs you</strong> flags work such as unpushed commits left by an agent. Open the task to see its worktrees and pull requests together. <strong>Cleanup</strong> points out worktrees from landed tasks and those that need a closer look. Preview the cleanup plan with <code>wb clean</code>. Workbench checks Git and pull-request data directly. Save the agent review for a change that actually needs a second opinion.</p></div>
   </section>
   <section class="ck-band"><div class="container ck-pair">
     <article><span class="ck-type">Agents &amp; worktrees</span><h2>Pick up the thread of an agent run.</h2><p>Follow a reported run to its machine and branch. Check its state, find the related task and copy a command to inspect a local run’s logs.</p><a class="ck-link" href="/cockpit/ai-agents/">Explore AI agent workflows</a></article>
