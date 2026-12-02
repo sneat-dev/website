@@ -41,7 +41,7 @@ const catalog = catalogForPath(pathname);
   langSwitcher={false}
 >
   <slot name="head" slot="head" />
-  {catalog && <DeveloperProducts catalog={catalog} />}
+  {(catalog === 'tools' || catalog === 'libraries') && <DeveloperProducts catalog={catalog} />}
   <slot />
   <slot name="scripts" slot="scripts" />
 </SneatBaseLayout>
