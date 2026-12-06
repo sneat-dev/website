@@ -50,7 +50,7 @@ export interface Product {
   docs?: string;
   /** Primary implementation language / form, for the meta line. */
   kind?: string;
-  /** Standalone brand kept distinct on the platform (SpecScore). */
+  /** Standalone brand kept distinct on the platform (SpecsCore). */
   standalone?: boolean;
 }
 
@@ -107,13 +107,13 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'specscore',
     section: 'specs',
-    name: 'SpecScore',
+    name: 'SpecsCore',
     layer: 'specify',
     status: 'stable',
     standalone: true,
     tagline: 'Specifications that don’t rot.',
     blurb:
-      'The open spec format and methodology at the core of the platform. Write requirements as SpecScore.md artifacts — lintable, traceable, acceptance-criteria-first context that humans and agents both trust.',
+      'The open spec format and methodology at the core of the platform. Write requirements as SpecsCore.md artifacts — lintable, traceable, acceptance-criteria-first context that humans and agents both trust.',
     kills: ['doc-rot', 'ai-context', 'chaos'],
     home: 'https://specscore.md',
     docs: 'https://specscore.md',
@@ -141,7 +141,7 @@ export const PRODUCTS: Product[] = [
     status: 'spec',
     tagline: 'Architecture as a structured spec.',
     blurb:
-      'A companion spec in the SpecScore family for describing a system’s architecture and dependencies as a reviewable, machine-checkable graph — so the design of the thing is context, not tribal knowledge.',
+      'A companion spec in the SpecsCore family for describing a system’s architecture and dependencies as a reviewable, machine-checkable graph — so the design of the thing is context, not tribal knowledge.',
     kills: ['doc-rot', 'complexity'],
     kind: 'Specification (emerging)',
   },
