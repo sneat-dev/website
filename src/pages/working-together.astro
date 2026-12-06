@@ -7,7 +7,7 @@ import comparison from '../data/working-together/codegrapher/order-pricing-compa
 const studio = 'https://specscore.studio/app/github.com/specscore/specscore-cli/spec/features/cli/studio/index?op=explore';
 const graph = 'https://codegrapher.dev/github.com/specscore/specscore-cli';
 ---
-<BaseLayout title="Working together · Cockpit, SpecScore Studio, CodeGrapher & inGitDB · Sneat.dev" description="Follow a branch from its feature specification to its code graph and data changes. Explore real public repository artifacts and try an interactive inGitDB record diff.">
+<BaseLayout title="Working together · Cockpit, SpecsCore Studio, CodeGrapher & inGitDB · Sneat.dev" description="Follow a branch from its feature specification to its code graph and data changes. Explore real public repository artifacts and try an interactive inGitDB record diff.">
   <header class="intro"><div class="container spread">
     <div><p class="kicker">Working together</p><h1>A branch changed.<br /><em>What changed with it?</em></h1>
     <p class="lead">Before you land a branch or retire a worktree, recover the context an agent left behind. Start with the promise in the spec, follow it into the code, then check what happens to the data.</p>
@@ -17,8 +17,8 @@ const graph = 'https://codegrapher.dev/github.com/specscore/specscore-cli';
     <a href={graph}><small>Implementation</small><strong>Files &amp; symbols</strong><code>codegraph/</code></a>
     <a href="https://github.com/specscore/specscore-cli/tree/main/codegraph/files"><small>Published data</small><strong>Indexed file records</strong><code>codegraph/files/files.ingr</code></a></div></figure>
   </div></header>
-  <section class="container investigate"><div><p class="kicker">One repository, two questions</p><h2>Read the intent.<br />Trace the implementation.</h2><p>The SpecScore CLI indexes evidence across repositories. Its own public repository holds both the specification for that command and a CodeGrapher snapshot. Explore either directly in your browser.</p></div>
-    <div class="paths"><article><h3>What did the author promise?</h3><p>Open the indexer’s feature in SpecScore Studio. Read how it should handle an unreadable repository and what evidence each fact must carry.</p><a href={studio}>Read the feature in Studio →</a></article>
+  <section class="container investigate"><div><p class="kicker">One repository, two questions</p><h2>Read the intent.<br />Trace the implementation.</h2><p>The SpecsCore CLI indexes evidence across repositories. Its own public repository holds both the specification for that command and a CodeGrapher snapshot. Explore either directly in your browser.</p></div>
+    <div class="paths"><article><h3>What did the author promise?</h3><p>Open the indexer’s feature in SpecsCore Studio. Read how it should handle an unreadable repository and what evidence each fact must carry.</p><a href={studio}>Read the feature in Studio →</a></article>
     <article><h3>Where does that code live?</h3><p>Open the published graph for the same repository in CodeGrapher. Find the studio indexer, then follow the files and symbols around it.</p><a href={graph}>Explore the repository graph →</a></article></div>
   </section>
   <section class="code-example" aria-labelledby="graph-change"><div class="container spread">
