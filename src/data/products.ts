@@ -232,7 +232,7 @@ export const PRODUCTS: Product[] = [
     blurb:
       'A user-controlled private data vault and database layer for applications and AI agents: own the data, publish schemas as ModelSpec, grant narrow capabilities, audit every access, and move between storage providers without trusting any one backend.',
     kills: ['own-data', 'ai-context'],
-    repo: 'https://github.com/sneat-dev',
+    repo: 'https://github.com/openvaultdb/openvaultdb',
     kind: 'Specification-first',
   },
 
@@ -325,6 +325,7 @@ export const PRODUCTS: Product[] = [
     kills: ['fragmentation', 'chaos'],
     home: 'https://sneat.dev/cockpit/',
     docs: 'https://sneat.dev/cockpit/docs/',
+    repo: 'https://github.com/sneat-co/desk',
     kind: 'Web application',
   },
 ];
