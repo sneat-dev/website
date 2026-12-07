@@ -8,7 +8,7 @@ import Screen from '../../components/cockpit/Screen.astro';
     <div class="ck-doc-copy">
       <section id="connect"><h2>Connect a machine to your account</h2><ol>
         <li><a href="https://cockpit.sneat.dev/">Open Cockpit</a> and sign in with your Sneat account. The hosted app handles machine connection requests.</li>
-        <li><a href="/workbench/#install">Install Workbench</a> on the machine and run <code>wb cockpit connect</code> (or <code>wb cockpit connect --url https://cockpit.sneat.dev</code> to target the hosted app explicitly). Leave the command running while you approve its request.</li>
+        <li><a href="/workbench/#install">Install Workbench</a> on the machine and run <code>wb cockpit connect</code> (or <code>wb cockpit connect --url https://api.sneat.cloud</code> to target the hosted API explicitly). Leave the command running while you approve its request.</li>
         <li>Follow the displayed address, or open the <a href="https://cockpit.sneat.dev/connect">connection page</a> and enter the eight-character code from your terminal. Review the machine name, platform and requested detail level. Choose any eligible space to share with, then approve.</li>
         <li>Return to the terminal to check the connection result. You can repeat this process from another workstation using its own code.</li>
       </ol><Screen name="connect" alt="The signed-in Cockpit connection page identifies the workstation, Workbench version, platform and requested detail level before approval" caption="Hosted Cockpit · Machine approval" /></section>
