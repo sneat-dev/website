@@ -325,7 +325,7 @@ export const PRODUCTS: Product[] = [
     kills: ['fragmentation', 'chaos'],
     home: 'https://sneat.dev/cockpit/',
     docs: 'https://sneat.dev/cockpit/docs/',
-    repo: 'https://github.com/sneat-co/desk',
+    repo: 'https://github.com/sneat-dev/cockpit',
     kind: 'Web application',
   },
 ];
