@@ -1,10 +1,13 @@
 name: Build
 
-# Pull-request validation only. This workflow never receives Cloudflare
-# credentials and cannot deploy the site.
+# Validates Astro build for pull requests and pushes to main (required-status
+# parity). This workflow never receives Cloudflare credentials and cannot deploy
+# the site.
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +15,7 @@ permissions:
 
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
