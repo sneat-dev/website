@@ -18,7 +18,7 @@ export const SITE = {
   shift: 'AI made writing code cheap. It made context the bottleneck.',
 
   description:
-    'Automate Git workflows with Sneat Workbench and follow machines, worktrees and AI coding agents in Sneat Cockpit. Explore the Sneat developer toolkit.',
+    'Automate Git workflows with Sneat Workbench and follow machines, worktrees and AI coding agents in Sneat Cockpit. Explore the Sneat Dev toolkit.',
 
   githubOrg: 'https://github.com/sneat-dev',
   companyUrl: 'https://sneat.co',
