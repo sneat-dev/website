@@ -79,7 +79,7 @@ export function getChrome(pathname: string, catalog: CatalogSection | undefined)
         },
       ],
       owner: 'Sneat Co.',
-      ecosystemLabel: 'Part of the Sneat ecosystem',
+      ecosystemLabel: 'Part of the Sneat Co. ecosystem',
     },
     a11y: {
       skipToContent: 'Skip to content',

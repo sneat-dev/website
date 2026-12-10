@@ -29,6 +29,17 @@ const graph = 'https://codegrapher.dev/github.com/specscore/specscore-cli';
   </div></section>
   <section class="data" id="data-diff"><div class="container"><InGitDBDiff /></div></section>
   <section class="container end"><div><p class="kicker">Back to the branch</p><h2>Decide while you still remember.</h2><p>Local Cockpit connects the task, machine and Git worktree. Bring the evidence back to that decision before the next task takes over.</p></div><a class="try" href="/cockpit/">Explore Sneat Cockpit →</a></section>
+  <section class="semantics-bridge" aria-labelledby="semantics-bridge-title"><div class="container bridge-grid">
+    <div>
+      <p class="kicker">Open philosophy &amp; semantic infrastructure</p>
+      <h2 id="semantics-bridge-title">From developer execution to system understanding.</h2>
+      <p>Sneat Dev focuses on developer workflows, execution and coordination in Sneat Workbench and Sneat Cockpit. When changes span services, schemas or consumer assumptions, Sneat Dev is designed to consume intelligence and assurance capabilities from <a href="https://sneat.co/semantics/">Sneat Semantics</a> &mdash; rooted in the open <a href="https://meaningfulengineering.org/">Meaningful Engineering</a> philosophy: <em>the ability to change systems must never outgrow our ability to understand and verify them.</em></p>
+    </div>
+    <div class="bridge-links">
+      <a class="bridge-card" href="https://meaningfulengineering.org/"><strong>Meaningful Engineering</strong><span>Open engineering philosophy &rarr;</span></a>
+      <a class="bridge-card" href="https://sneat.co/semantics/"><strong>Sneat Semantics</strong><span>Intelligence &amp; assurance ecosystem &rarr;</span></a>
+    </div>
+  </div></section>
 </BaseLayout>
 <style>
   .intro { background: radial-gradient(ellipse at 85% 20%,#28494a,transparent 58%),#151b2a; color:#d5dde5; }
@@ -54,5 +65,14 @@ const graph = 'https://codegrapher.dev/github.com/specscore/specscore-cli';
   .paths a { font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
   .data { scroll-margin-block-start:5rem; background:var(--color-bg-alt,#eff3f4); padding-block:clamp(2rem,5vw,4rem); }
   .end { grid-template-columns:minmax(0,1fr) auto; }
-  @media(max-width:730px){.spread,.investigate,.end { grid-template-columns:minmax(0,1fr); gap:1.2rem; }}
+  .semantics-bridge { border-top:1px solid var(--color-border); background:#f5f6f8; padding-block:clamp(2rem,4.5vw,3.5rem); }
+  .bridge-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(1.5rem,5vw,4rem); align-items:center; }
+  .semantics-bridge h2 { font-size:clamp(1.5rem,2.5vw,2.1rem); margin:0 0 .75rem; }
+  .semantics-bridge p { max-width:58ch; }
+  .semantics-bridge p a { text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+  .bridge-links { display:grid; gap:.75rem; }
+  .bridge-card { display:grid; gap:.2rem; padding:1rem 1.15rem; border:1px solid var(--color-border); border-radius:.65rem; background:#fff; text-decoration:none; }
+  .bridge-card:hover { border-color:var(--color-accent, #5b53f0); }
+  .bridge-card span { font-size:.875rem; color:var(--color-text-muted); }
+  @media(max-width:730px){.spread,.investigate,.end,.bridge-grid { grid-template-columns:minmax(0,1fr); gap:1.2rem; }}
 </style>
