@@ -321,7 +321,7 @@ export const PRODUCTS: Product[] = [
     layer: 'workbench',
     status: 'beta',
     tagline: 'Your development command centre.',
-    blurb: 'Connect a development machine to your Sneat account. Use local Cockpit to follow active work from a task to its agent, Git worktree and machine.',
+    blurb: 'Connect a development machine to your Sneat Co. account. Use local Cockpit to follow active work from a task to its agent, Git worktree and machine.',
     kills: ['fragmentation', 'chaos'],
     home: 'https://sneat.dev/cockpit/',
     docs: 'https://sneat.dev/cockpit/docs/',
