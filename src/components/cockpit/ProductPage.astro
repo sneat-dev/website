@@ -17,7 +17,7 @@ const pages = [
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const links = [
-  { name: 'Sneat', item: 'https://sneat.dev/' },
+  { name: 'Sneat.dev', item: 'https://sneat.dev/' },
   { name: 'Sneat Cockpit', item: 'https://sneat.dev/cockpit/' },
   ...(section ? [{ name: section, item: canonical }] : []),
 ];
