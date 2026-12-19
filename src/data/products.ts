@@ -115,8 +115,8 @@ export const PRODUCTS: Product[] = [
     blurb:
       'The open spec format and methodology at the core of the platform. Write requirements as SpecsCore.md artifacts — lintable, traceable, acceptance-criteria-first context that humans and agents both trust.',
     kills: ['doc-rot', 'ai-context', 'chaos'],
-    home: 'https://specscore.md',
-    docs: 'https://specscore.md',
+    home: 'https://specscore.org',
+    docs: 'https://specscore.org',
     kind: 'Spec format + methodology',
   },
   {
@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
     kills: ['doc-rot', 'chaos'],
     home: 'https://rehearse.ink/',
     repo: 'https://github.com/specscore/rehearse',
-    docs: 'https://specscore.md/rehearse',
+    docs: 'https://specscore.org/rehearse',
     kind: 'Executable Markdown scenarios',
   },
 
