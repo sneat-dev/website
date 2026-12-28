@@ -73,6 +73,7 @@ export function getChrome(pathname: string, catalog: CatalogSection | undefined)
             { href: '/working-together/', label: 'Working together' },
             { href: '/problems/', label: 'Development problems' },
             { href: '/open-source/', label: 'Open source' },
+            { href: '/starlark/', label: 'Starlark' },
             { href: '/about/tech-stack/', label: 'Tech stack' },
             { href: SITE.githubOrg, label: 'GitHub', external: true },
           ],

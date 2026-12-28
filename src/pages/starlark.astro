@@ -1,0 +1,116 @@
+---
+// Facts checked 2026-12-28 against hextlers-go, chessraiders, ingitdb-go,
+// datatug-cli and openflange-go. Describe a new use only once it is on main.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+
+const url = 'https://sneat.dev/starlark/';
+const title = 'Starlark: rules people can change without touching the program';
+const description = 'What Starlark is, why Sneat Dev products use it for game rules, bots, computed columns and data pipelines, and what still has to be protected around it.';
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, url, description },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sneat.dev/' },
+    { '@type': 'ListItem', position: 2, name: 'Starlark', item: url },
+  ] },
+];
+
+const rule = `COST = {"city": 1, "recruit": 1}
+
+def propose(kind, funds):
+    if kind in COST and funds == "short":
+        return "short"
+    return "allowed"`;
+
+const uses = [
+  {
+    name: 'Hextlers', href: 'https://hextlers.com/play/', what: 'Game rules and the Scout bot',
+    text: 'Scripts decide what a player may build, what it costs and what a card does. The program around them keeps score, protects hidden cards and applies each move completely or not at all. The same scripts run in your browser when you play. The example above is from the Iron World add-on.',
+    code: { label: 'Iron World rule', href: 'https://github.com/sneat-games/hextlers-ext-iron-world/blob/main/pack/iron.star' },
+  },
+  {
+    name: 'Chess Raiders', href: 'https://chessraiders.com/', what: 'Computer opponents',
+    text: 'One script plays every difficulty level of the built-in bot. The level only changes its settings. The bot and the small library that runs it are public, so anyone can read how it decides.',
+    code: { label: 'Bot script', href: 'https://github.com/sneat-games/chessraiders/blob/main/go/bots/standardbot/chess-raiders-bot.star' },
+  },
+  {
+    name: 'inGitDB', href: '/ingitdb/', what: 'Computed columns and conditional requirements',
+    text: 'One line in a table’s definition can calculate a value from the other columns, or say when a column must be filled in.',
+    snippet: `formula: 'first_name + " " + last_name'`,
+    code: { label: 'How a formula is run', href: 'https://github.com/ingitdb/ingitdb-go/blob/main/ingitdb/column_formula_eval.go' },
+  },
+  {
+    name: 'DataTug pipelines', href: '/datatug/', what: 'Changing records on their way through',
+    text: 'A pipeline step can clean or reshape each record with one expression or a short script. DataTug runs these through OpenFlange, which is still an early draft.',
+    snippet: 'expression: email.strip().lower()',
+    code: { label: 'OpenFlange for Go', href: 'https://github.com/openflange/openflange-go' },
+  },
+];
+---
+
+<BaseLayout title="Starlark — what it is and where we use it" description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <PageHead
+    eyebrow="How we build"
+    title={title}
+    lead="Starlark is a small programming language that looks like Python and is made to run inside another program. We use it where a game rule, a bot or a calculation should be easy to read and change."
+  />
+  <section class="section">
+    <div class="container content">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / Starlark</nav>
+
+      <h2>What it looks like</h2>
+      <p>This rule from the game Hextlers says that a city or a new knight costs one iron, and refuses the move when the player is short.</p>
+      <pre tabindex="0"><code set:text={rule} /></pre>
+      <p>Google created Starlark for its Bazel build tool. If you can read Python, you can read most Starlark.</p>
+
+      <h2>Why we use it</h2>
+      <dl>
+        <dt>People can read the rule</dt>
+        <dd>A player who disagrees with a ruling can open the script and see the reason. An AI agent can write one and a person can review it in a minute.</dd>
+        <dt>The program decides what a script can reach</dt>
+        <dd>A script has no files, network or clock unless the program hands them over. Ours do not.</dd>
+        <dt>The same input gives the same answer</dt>
+        <dd>A finished game can be replayed, and a calculated column does not change from one computer to another.</dd>
+        <dt>It fits inside Go</dt>
+        <dd>Much of our software is written in Go. <a href="https://github.com/google/starlark-go">Starlark in Go</a> runs inside it, and in the browser through WebAssembly.</dd>
+      </dl>
+
+      <h2>Where we use it</h2>
+      {uses.map(use => (
+        <article>
+          <h3><a href={use.href}>{use.name}</a></h3>
+          <p class="what">{use.what}</p>
+          <p>{use.text}</p>
+          {use.snippet && <pre tabindex="0"><code set:text={use.snippet} /></pre>}
+          <p><a href={use.code.href}>{use.code.label} on GitHub</a></p>
+        </article>
+      ))}
+
+      <h2>What Starlark does not do for us</h2>
+      <p><strong>It does not make a stranger’s script safe by itself.</strong> A program can limit how many steps a script takes, but that does not limit its memory. Before running scripts from people we don’t know, a product also has to run them apart from everything else and stop them when they use too much. That is why hextlers.com plays only rules we have reviewed today.</p>
+      <p><strong>It does not show that a rule is right.</strong> For Hextlers we also describe each rule in plain language with <a href="/specscore/">SpecsCore</a> and a second time in <a href="https://lean-lang.org/">Lean</a>, where a computer can check proofs about it. Then we compare the Lean version with the script. If they disagree, one of them is wrong.</p>
+
+      <h2>Try it</h2>
+      <ul>
+        <li><a href="https://hextlers.com/play/">Play Hextlers</a>, then read <a href="https://github.com/sneat-games/hextlers-ext-farm">the Farm rule</a> as a specification, a script and a proof.</li>
+        <li><a href="https://starlark-lang.org/">Visit the Starlark site</a> for the language itself.</li>
+        <li><a href="https://github.com/bazelbuild/starlark/blob/master/spec.md">Read the language specification</a>.</li>
+      </ul>
+      <p class="back"><a href="/tools/">Browse the tools →</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .content { max-width: 780px; padding-block: 1rem 4rem; }
+  nav { font-size: .9rem; margin-bottom: 1.5rem; }
+  h2 { margin-top: 2.4rem; }
+  h3 { margin-top: 1.8rem; margin-bottom: 0; }
+  p, dd, li { line-height: 1.7; }
+  .what { margin-top: .2rem; font-weight: 600; }
+  dt { font-weight: 700; margin-top: 1.1rem; }
+  dd { margin: .2rem 0 0; }
+  pre { overflow-x: auto; max-width: 100%; padding: 1rem; border: 1px solid currentColor; border-radius: 8px; font-size: .9rem; line-height: 1.55; }
+  .back { margin-top: 2.5rem; font-weight: 700; }
+</style>
