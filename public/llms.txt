@@ -7,4 +7,5 @@ Sneat.dev presents developer tools built across the Sneat ecosystem.
 - [Sneat Cockpit](https://sneat.dev/cockpit/) and [machine connection guide](https://sneat.dev/cockpit/docs/)
 - [Developer tools](https://sneat.dev/tools/)
 - [Open-source libraries](https://sneat.dev/libraries/)
+- [Starlark](https://sneat.dev/starlark/): what the language is, why our products use it, where they use it today and where it is planned
 - [Tech stack](https://sneat.dev/about/tech-stack/): how this site is built

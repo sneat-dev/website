@@ -73,7 +73,7 @@ jobs:
       - name: Smoke test
         run: |
           set -e
-          for route in / /tools/ /libraries/ /datatug/ /dalgo/ /specs/ /codegrapher/ /chatwright/ /rehearse/ /workbench/ /cockpit/ /og/default.png; do
+          for route in / /tools/ /libraries/ /datatug/ /dalgo/ /specs/ /codegrapher/ /chatwright/ /rehearse/ /workbench/ /cockpit/ /starlark/ /og/default.png; do
             code=000
             for attempt in {1..10}; do
               code=$(curl -s -o /dev/null -w "%{http_code}" "https://sneat.dev${route}")
