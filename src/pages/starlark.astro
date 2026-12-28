@@ -1,12 +1,13 @@
 ---
 // Facts checked 2026-12-28 against hextlers-go, chessraiders, ingitdb-go,
-// datatug-cli and openflange-go. Describe a new use only once it is on main.
+// datatug-cli and openflange-go. `uses` is what runs on main today. `plans` comes
+// from public specs and says how far each one is. Move a plan up once it works.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 
 const url = 'https://sneat.dev/starlark/';
 const title = 'Starlark in our products';
-const description = 'What Starlark is, why Sneat Dev products use it for game rules, bots, computed columns and data pipelines, and what still has to be protected around it.';
+const description = 'What Starlark is, why Sneat Dev products use it for game rules, bots, computed columns and data pipelines, where we plan to use it next, and what still has to be protected around it.';
 const jsonld = [
   { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, url, description },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -46,6 +47,39 @@ const uses = [
     code: { label: 'The lowercase step', href: 'https://github.com/datatug/datatug-cli/blob/main/pkg/pipelines/testdata/email/pipes/lowercase/OPENFLANGE.md' },
   },
 ];
+
+const plans = [
+  {
+    name: 'Hextlers', href: 'https://hextlers.com/create/', what: 'Rules made by players', stage: 'Designed',
+    text: 'You describe a house rule in a sentence, such as “after a seven, ports close for the rest of the turn”. An AI agent writes the script, tests it in games between bots and helps you publish it. Friends open a link and play with your rule.',
+    source: { label: 'Community extensions design', href: 'https://github.com/sneat-games/hextlers-go/blob/main/spec/ideas/community-extensions.md' },
+  },
+  {
+    name: 'Competios', href: 'https://competios.com/', what: 'Contests between bots', stage: 'Being specified',
+    text: 'Authors enter a bot script, which is then fixed for the contest. Competios runs the tournament and the game runs both bots under the same limits. Every match can be replayed. A Chess Raiders bots cup is planned first.',
+    source: { label: 'Automated competitions idea', href: 'https://github.com/sneat-co/competios/blob/main/spec/ideas/automated-competition-platform.md' },
+  },
+  {
+    name: 'inGitDB', href: '/ingitdb/', what: 'Views built by a script', stage: 'Being specified',
+    text: 'A short script would read the records of a collection and build a new view, such as totals for each month. One shared engine would run in Go, Node.js and the browser, so that every program gets the same result from the same data.',
+    source: { label: 'Computed columns and scripted views idea', href: 'https://github.com/ingitdb/ingitdb/blob/main/spec/ideas/computed-columns-and-scripted-views.md' },
+  },
+  {
+    name: 'Chatwright', href: '/chatwright/', what: 'Test conversations', stage: 'Planned',
+    text: 'Today you write a chat bot test in Go. A script would describe the same conversation, what the person sends and what the bot should answer, for people who don’t write Go.',
+    source: { label: 'Scenario authoring specification', href: 'https://github.com/chatwright/chatwright/blob/main/spec/features/chatwright/scenario-authoring/README.md' },
+  },
+  {
+    name: 'Rehearse', href: '/rehearse/', what: 'Checks inside a written scenario', stage: 'Started',
+    text: 'A test scenario could check a result with a small script that cannot change files on your computer. The scenario format already accepts Starlark blocks, but Rehearse cannot run them yet.',
+    source: { label: 'Acceptance criteria specification', href: 'https://github.com/specscore/rehearse/blob/main/spec/features/acceptance-criteria/README.md' },
+  },
+  {
+    name: 'DALgo', href: '/dalgo/', what: 'Calculated fields for any database', stage: 'Idea',
+    text: 'DALgo itself stays free of any scripting language. A separate add-on would let a Go program calculate fields with Starlark formulas, whichever database the records come from.',
+    source: { label: 'starlark4dalgo idea', href: 'https://github.com/dal-go/dalgo/blob/main/spec/ideas/seeds/starlark4dalgo-pluggable-formula-engine-adapter-libraries.md' },
+  },
+];
 ---
 
 <BaseLayout title="Starlark — what it is and where we use it" description={description}>
@@ -76,7 +110,7 @@ const uses = [
         <dd>Much of our software is written in Go. <a href="https://github.com/google/starlark-go">Starlark in Go</a> runs inside it, and in the browser through WebAssembly.</dd>
       </dl>
 
-      <h2>Where we use it</h2>
+      <h2>Where we use it today</h2>
       {uses.map(use => (
         <article>
           <h3><a href={use.href}>{use.name}</a></h3>
@@ -84,6 +118,17 @@ const uses = [
           <p>{use.text}</p>
           {use.snippet && <pre tabindex="0"><code set:text={use.snippet} /></pre>}
           <p><a href={use.code.href}>{use.code.label} on GitHub</a></p>
+        </article>
+      ))}
+
+      <h2>Where we plan to use it</h2>
+      <p>None of these work yet. Plans can change.</p>
+      {plans.map(plan => (
+        <article>
+          <h3><a href={plan.href}>{plan.name}</a></h3>
+          <p class="what">{plan.what} · {plan.stage}</p>
+          <p>{plan.text}</p>
+          <p><a href={plan.source.href}>{plan.source.label} on GitHub</a></p>
         </article>
       ))}
 
