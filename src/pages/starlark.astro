@@ -31,12 +31,12 @@ const uses = [
   },
   {
     name: 'Chess Raiders', href: 'https://chessraiders.com/', what: 'Computer opponents',
-    text: 'One script plays every difficulty level of the built-in bot. The level only changes its settings. The bot and the small library that runs it are public, so anyone can read how it decides.',
+    text: 'On the game server, one script plays every difficulty level of the built-in bot. The level only changes its settings. The script and the small library that runs it are public, so anyone can read how it decides. Games that run only in your browser use a separate TypeScript version.',
     code: { label: 'Bot script', href: 'https://github.com/sneat-games/chessraiders/blob/main/go/bots/standardbot/chess-raiders-bot.star' },
   },
   {
     name: 'inGitDB', href: '/ingitdb/', what: 'Computed columns and conditional requirements',
-    text: 'In a column’s definition, formula calculates its value from the stored fields of the record, and required_when says when a value must be filled in.',
+    text: 'In a column’s definition, formula calculates its value from the stored fields of the record, and required_when answers true or false to say whether a value must be filled in.',
     snippet: `formula: 'first_name + " " + last_name'`,
     code: { label: 'How a formula is run', href: 'https://github.com/ingitdb/ingitdb-go/blob/main/ingitdb/column_formula_eval.go' },
   },
@@ -133,8 +133,8 @@ const plans = [
       ))}
 
       <h2>What Starlark does not do for us</h2>
-      <p><strong>It does not make a stranger’s script safe by itself.</strong> A program can limit how many steps a script takes, but that does not limit its memory. Before running scripts from people we don’t know, a product also has to run them apart from everything else and stop them when they use too much. For now, Hextlers ships only rule packs that we have reviewed.</p>
-      <p><strong>It does not show that a rule is right.</strong> For Hextlers rules we write a plain-language specification with <a href="/specscore/">SpecsCore</a>, and use <a href="https://lean-lang.org/">Lean</a> to prove selected properties of a separate model. Tests then compare that model with the script on chosen cases. If they disagree, one of them is wrong.</p>
+      <p><strong>It does not make a stranger’s script safe by itself.</strong> A program can limit how many steps a script takes, but that does not limit its memory. OpenFlange, for example, limits steps and has no memory limit. Before running scripts from people we don’t know, a product also has to run them apart from everything else and stop them when they use too much. For now, Hextlers ships only rule packs that we have reviewed.</p>
+      <p><strong>It does not show that a rule is right.</strong> For selected Hextlers rules we write a plain-language specification with <a href="/specscore/">SpecsCore</a>, and use <a href="https://lean-lang.org/">Lean</a> to prove selected properties of a separate model. Tests then compare that model with the script on chosen cases. If they disagree, one of them is wrong.</p>
 
       <h2>Try it</h2>
       <ul>
