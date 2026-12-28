@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 
 const url = 'https://sneat.dev/starlark/';
-const title = 'Starlark: rules people can change without touching the program';
+const title = 'Starlark in our products';
 const description = 'What Starlark is, why Sneat Dev products use it for game rules, bots, computed columns and data pipelines, and what still has to be protected around it.';
 const jsonld = [
   { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, url, description },
@@ -25,7 +25,7 @@ def propose(kind, funds):
 const uses = [
   {
     name: 'Hextlers', href: 'https://hextlers.com/play/', what: 'Game rules and the Scout bot',
-    text: 'Scripts decide what a player may build, what it costs and what a card does. The program around them keeps score, protects hidden cards and applies each move completely or not at all. The same scripts run in your browser when you play. The example above is from the Iron World add-on.',
+    text: 'Scripts decide what a player may build, what it costs, what a card does and who is winning. The program around them applies each move completely or not at all, and controls what each player is shown during play. In local games, the rules and Scout run in your browser. The example above is from the Iron World add-on.',
     code: { label: 'Iron World rule', href: 'https://github.com/sneat-games/hextlers-ext-iron-world/blob/main/pack/iron.star' },
   },
   {
@@ -35,15 +35,15 @@ const uses = [
   },
   {
     name: 'inGitDB', href: '/ingitdb/', what: 'Computed columns and conditional requirements',
-    text: 'One line in a table’s definition can calculate a value from the other columns, or say when a column must be filled in.',
+    text: 'In a column’s definition, formula calculates its value from the stored fields of the record, and required_when says when a value must be filled in.',
     snippet: `formula: 'first_name + " " + last_name'`,
     code: { label: 'How a formula is run', href: 'https://github.com/ingitdb/ingitdb-go/blob/main/ingitdb/column_formula_eval.go' },
   },
   {
     name: 'DataTug pipelines', href: '/datatug/', what: 'Changing records on their way through',
-    text: 'A pipeline step can clean or reshape each record with one expression or a short script. DataTug runs these through OpenFlange, which is still an early draft.',
-    snippet: 'expression: email.strip().lower()',
-    code: { label: 'OpenFlange for Go', href: 'https://github.com/openflange/openflange-go' },
+    text: 'A pipeline step can clean or reshape each record with one expression or a short script. In this example, text is the value going in. DataTug runs these through OpenFlange, which is still an early draft.',
+    snippet: 'expression: text.lower()',
+    code: { label: 'The lowercase step', href: 'https://github.com/datatug/datatug-cli/blob/main/pkg/pipelines/testdata/email/pipes/lowercase/OPENFLANGE.md' },
   },
 ];
 ---
@@ -60,18 +60,18 @@ const uses = [
       <nav aria-label="Breadcrumb"><a href="/">Home</a> / Starlark</nav>
 
       <h2>What it looks like</h2>
-      <p>This rule from the game Hextlers says that a city or a new knight costs one iron, and refuses the move when the player is short.</p>
+      <p>In the game Hextlers, the Iron World add-on adds one iron to the price of a city or a new knight. This part of its rule refuses the move when the player does not have that iron.</p>
       <pre tabindex="0"><code set:text={rule} /></pre>
       <p>Google created Starlark for its Bazel build tool. If you can read Python, you can read most Starlark.</p>
 
       <h2>Why we use it</h2>
       <dl>
         <dt>People can read the rule</dt>
-        <dd>A player who disagrees with a ruling can open the script and see the reason. An AI agent can write one and a person can review it in a minute.</dd>
+        <dd>A player who disagrees with a ruling can open the script and see the reason. An AI agent can write one and a person can review it.</dd>
         <dt>The program decides what a script can reach</dt>
-        <dd>A script has no files, network or clock unless the program hands them over. Ours do not.</dd>
-        <dt>The same input gives the same answer</dt>
-        <dd>A finished game can be replayed, and a calculated column does not change from one computer to another.</dd>
+        <dd>Our scripts have no direct access to files, the network or the system clock. The program passes in what a script needs, such as the current match time for a bot.</dd>
+        <dt>The same script and input give the same answer</dt>
+        <dd>A finished Hextlers game can be replayed with the build and recorded inputs it was played with. inGitDB checks formula results against a shared set of test cases.</dd>
         <dt>It fits inside Go</dt>
         <dd>Much of our software is written in Go. <a href="https://github.com/google/starlark-go">Starlark in Go</a> runs inside it, and in the browser through WebAssembly.</dd>
       </dl>
@@ -88,8 +88,8 @@ const uses = [
       ))}
 
       <h2>What Starlark does not do for us</h2>
-      <p><strong>It does not make a stranger’s script safe by itself.</strong> A program can limit how many steps a script takes, but that does not limit its memory. Before running scripts from people we don’t know, a product also has to run them apart from everything else and stop them when they use too much. That is why hextlers.com plays only rules we have reviewed today.</p>
-      <p><strong>It does not show that a rule is right.</strong> For Hextlers we also describe each rule in plain language with <a href="/specscore/">SpecsCore</a> and a second time in <a href="https://lean-lang.org/">Lean</a>, where a computer can check proofs about it. Then we compare the Lean version with the script. If they disagree, one of them is wrong.</p>
+      <p><strong>It does not make a stranger’s script safe by itself.</strong> A program can limit how many steps a script takes, but that does not limit its memory. Before running scripts from people we don’t know, a product also has to run them apart from everything else and stop them when they use too much. For now, Hextlers ships only rule packs that we have reviewed.</p>
+      <p><strong>It does not show that a rule is right.</strong> For Hextlers rules we write a plain-language specification with <a href="/specscore/">SpecsCore</a>, and use <a href="https://lean-lang.org/">Lean</a> to prove selected properties of a separate model. Tests then compare that model with the script on chosen cases. If they disagree, one of them is wrong.</p>
 
       <h2>Try it</h2>
       <ul>
@@ -112,5 +112,6 @@ const uses = [
   dt { font-weight: 700; margin-top: 1.1rem; }
   dd { margin: .2rem 0 0; }
   pre { overflow-x: auto; max-width: 100%; padding: 1rem; border: 1px solid currentColor; border-radius: 8px; font-size: .9rem; line-height: 1.55; }
+  .content a { text-decoration: underline; text-underline-offset: .15em; }
   .back { margin-top: 2.5rem; font-weight: 700; }
 </style>
