@@ -50,18 +50,18 @@ const uses = [
 
 const plans = [
   {
-    name: 'Hextlers', href: 'https://hextlers.com/create/', what: 'Rules made by players', stage: 'Designed',
-    text: 'You describe a house rule in a sentence, such as “after a seven, ports close for the rest of the turn”. An AI agent writes the script, tests it in games between bots and helps you publish it. Friends open a link and play with your rule.',
+    name: 'Hextlers', href: 'https://hextlers.com/create/', what: 'Rules made by players', stage: 'Draft design',
+    text: 'You describe a house rule in a sentence, such as “after a seven, ports close for the rest of the turn”. An AI agent writes the script, tests it in games between bots and helps you publish it. Friends open a link and play a local game with your rule.',
     source: { label: 'Community extensions design', href: 'https://github.com/sneat-games/hextlers-go/blob/main/spec/ideas/community-extensions.md' },
   },
   {
     name: 'Competios', href: 'https://competios.com/', what: 'Contests between bots', stage: 'Being specified',
-    text: 'Authors enter a bot script, which is then fixed for the contest. Competios runs the tournament and the game runs both bots under the same limits. Every match can be replayed. A Chess Raiders bots cup is planned first.',
+    text: 'Authors enter a bot script, which is then fixed for the contest. Competios runs the tournament. A Chess Raiders bots cup is planned first. There, the game runs the bots within its own limits and provides a replay for each accepted result.',
     source: { label: 'Automated competitions idea', href: 'https://github.com/sneat-co/competios/blob/main/spec/ideas/automated-competition-platform.md' },
   },
   {
-    name: 'inGitDB', href: '/ingitdb/', what: 'Views built by a script', stage: 'Being specified',
-    text: 'A short script would read the records of a collection and build a new view, such as totals for each month. One shared engine would run in Go, Node.js and the browser, so that every program gets the same result from the same data.',
+    name: 'inGitDB', href: '/ingitdb/', what: 'Views built by a script', stage: 'Planned for a later phase',
+    text: 'A short script would read the records of a collection and build a new view, such as totals for each month. The goal is one shared engine for Go, Node.js and the browser, so that every program gets the same result from the same data.',
     source: { label: 'Computed columns and scripted views idea', href: 'https://github.com/ingitdb/ingitdb/blob/main/spec/ideas/computed-columns-and-scripted-views.md' },
   },
   {
@@ -75,8 +75,8 @@ const plans = [
     source: { label: 'Acceptance criteria specification', href: 'https://github.com/specscore/rehearse/blob/main/spec/features/acceptance-criteria/README.md' },
   },
   {
-    name: 'DALgo', href: '/dalgo/', what: 'Calculated fields for any database', stage: 'Idea',
-    text: 'DALgo itself stays free of any scripting language. A separate add-on would let a Go program calculate fields with Starlark formulas, whichever database the records come from.',
+    name: 'DALgo', href: '/dalgo/', what: 'Calculated fields in DALgo recordsets', stage: 'Idea',
+    text: 'DALgo itself stays free of any scripting language. A separate add-on would let a Go program calculate fields with Starlark formulas.',
     source: { label: 'starlark4dalgo idea', href: 'https://github.com/dal-go/dalgo/blob/main/spec/ideas/seeds/starlark4dalgo-pluggable-formula-engine-adapter-libraries.md' },
   },
 ];
