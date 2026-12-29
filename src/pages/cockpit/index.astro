@@ -7,10 +7,23 @@ import Screen from '../../components/cockpit/Screen.astro';
     <div class="ck-intro">
       <h1>Your development <em>command centre.</em></h1>
       <p>Follow an agent to its worktree and find the task that needs you next in local Cockpit. Use your Sneat Co. account to approve machine connections and choose what to share.</p>
-      <div class="ck-actions"><a class="btn ck-primary" href="https://cockpit.sneat.dev/">Open Cockpit</a><a class="ck-light-link" href="#features">Explore features</a></div>
+      <div class="ck-actions"><a class="btn ck-primary" href="https://cockpit.sneat.dev/">Open Cockpit</a><a class="ck-light-link" href="#features">Explore features</a><a class="ck-light-link" href="#messageboard">MessageBoard preview</a></div>
     </div>
     <Screen name="home" alt="Cockpit Home with its Needs you queue and the repositories and machines associated with each task" caption="Local Cockpit · Home" eager />
   </div></header>
+  <section class="ck-band" id="messageboard" aria-labelledby="messageboard-heading">
+    <div class="container ck-section ck-editorial">
+      <div>
+        <p class="ck-type">MessageBoard · Shared-board preview</p>
+        <h2 id="messageboard-heading">Give a blocking question a place to get answered.</h2>
+      </div>
+      <div>
+        <p class="ck-lead">Preview how an agent could ask for a decision and a designated reviewer could reply or choose an option in Cockpit, all in one private thread.</p>
+        <p>With a dedicated Workbench pilot build and an isolated projects root, <code>wb msg</code> could reach peers joined to the same checkout on one machine. That broadcast has its own audience and keeps the decision thread private.</p>
+        <p><a class="ck-link" href="https://specscore.studio/app/github.com/sneat-dev/wb/spec/features/messageboard?op=explore">Read the MessageBoard spec</a> · <a class="ck-link" href="/workbench/#messageboard">Read about the local pilot</a></p>
+      </div>
+    </div>
+  </section>
   <section id="features" class="container ck-section ck-editorial">
     <div><h2>What did your last session leave behind?</h2></div>
     <div><p class="ck-lead">You switch tasks. An agent exits. Its branch and worktree stick around. While the change is still fresh in your mind, you can decide what to land, what to keep and what to retire.</p>
