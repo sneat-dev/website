@@ -19,7 +19,9 @@ import Screen from '../../components/cockpit/Screen.astro';
       </div>
       <div>
         <p class="ck-lead">Preview how an agent could ask for a decision and a designated reviewer could reply or choose an option in Cockpit, all in one private thread.</p>
-        <p>On macOS and Linux, <code>wb msg</code> can broadcast in your regular workspace to other registered sessions joined to a new Workbench worktree on the same machine. The local board accepts new messages for 30 days and supports up to 32 sessions per broadcast, including the sender. Existing worktrees keep their direct peer messaging and inboxes.</p>
+        <p>Authorized reviewers can still answer pending questions after the preview board stops accepting new ones.</p>
+        <p>On macOS and Linux, use <code>wb msg</code> in your regular workspace to broadcast to registered sessions joined to the same Workbench worktree on your machine. A broadcast includes up to 32 sessions, counting the sender. Older worktrees without MessageBoard keep their direct peer messaging and inboxes.</p>
+        <p>The local board has no expiration date. A message becomes eligible for cleanup once every recipient has read and acknowledged it and 90 days have passed since the final acknowledgement. Unread messages stay on the board.</p>
         <p><a class="ck-link" href="https://specscore.studio/app/github.com/sneat-dev/wb/spec/features/messageboard?op=explore">Read the MessageBoard spec</a> · <a class="ck-link" href="/workbench/#messageboard">Explore Workbench messaging</a></p>
       </div>
     </div>
